@@ -11,6 +11,7 @@ import { renderCommunity } from "./views/community.js";
 import { renderSaves } from "./views/saves.js";
 import { renderCompare } from "./views/compare.js";
 import { renderCodex } from "./views/codex.js";
+import { renderChangelog, hasUnseenChanges } from "./views/changelog.js";
 import { shareImageDialog } from "./views/shareimage.js";
 
 export const S = { party: null, undo: [], lastSnap: null, lastPushT: 0, savedCache: null, saving: false };
@@ -98,6 +99,7 @@ export function render() {
   else if (r.view === "saves") view.append(renderSaves());
   else if (r.view === "compare") view.append(renderCompare());
   else if (r.view === "codex") view.append(renderCodex(r));
+  else if (r.view === "changes") view.append(renderChangelog());
   else view.append(renderParty());
   document.title = `${S.party.name} · Gordian Quest Party Builder`;
   updateActionState();
@@ -142,6 +144,7 @@ function renderNav(r) {
       { icon: "🖼", label: "Share as image…", hint: "A picture of the party for Reddit / Discord", onClick: () => shareImageDialog() },
       { icon: "⇄", label: "Compare builds…", hint: "Two parties side by side", onClick: () => go("#/compare") },
       { icon: "📖", label: "Encyclopedia", hint: "Every card, item, talent, rune and keyword", onClick: () => go("#/codex") },
+      { icon: "📰", label: "What's new", hint: "Recent updates to the builder", onClick: () => go("#/changes") },
       "-",
       { icon: "🐞", label: "Report a bug…", hint: "Opens a pre-filled GitHub issue", onClick: reportBug },
     ], { cls: "btn icon-btn", title: "Party: new, saved parties, import / export" }));
@@ -472,9 +475,11 @@ function setupFooter() {
   if (!f) return;
   f.append(h("span", { class: "footer-links" },
     repoUrl() ? h("a", { href: repoUrl(), target: "_blank", rel: "noopener" }, "GitHub — source, issues & known limitations") : null,
+    h("a", { href: "#/changes", class: "whats-new" }, "📰 What's new"),
     h("button", { class: "dc-link", onClick: reportBug }, "🐞 Report a bug"),
     h("a", { href: "#/codex" }, "Encyclopedia"),
     CONFIG.goatcounter ? h("span", { class: "muted" }, "Anonymous visit counts (no cookies)") : null));
+  hasUnseenChanges().then(unseen => { if (unseen && !location.hash.startsWith("#/changes")) f.querySelector(".whats-new")?.append(h("span", { class: "new-dot", title: "New updates" })); });
 }
 
 // ---------------- privacy-friendly visit counts (GoatCounter, only if configured) ----------------

@@ -1073,3 +1073,14 @@ kbd { font: 12px var(--sans); padding: 1px 5px; border: 1px solid #4a453e; borde
 .pick-help summary { cursor: pointer; color: var(--gold); font-size: 14px; }
 .pick-help ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
 .pick-help li { margin: 5px 0; }
+
+/* ---------- what's new ---------- */
+.changes-head { padding: 14px 18px; margin-bottom: 14px; }
+.change { padding: 14px 18px; margin-bottom: 12px; }
+.change.latest { border-color: var(--gold2); }
+.change-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.change-head h3 { margin: 0; }
+.change ul { margin: 8px 0 0; padding-left: 20px; }
+.change li { margin: 4px 0; }
+.whats-new { position: relative; }
+.new-dot { display: inline-block; width: 8px; height: 8px; margin-left: 5px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 6px var(--gold); vertical-align: 2px; }
