@@ -217,3 +217,16 @@ begin
 end $$;
 drop trigger if exists reports_apply on public.reports;
 create trigger reports_apply after insert on public.reports for each row execute function public.reports_apply();
+
+-- ---------------------------------------------------------------------------------------------
+-- Explicit API permissions (needed when the project was created WITHOUT "Grant API access to new tables
+-- automatically"; harmless otherwise). Row-level security above still decides which rows each user may touch.
+-- ---------------------------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+grant select on public.builds, public.votes, public.comments to anon, authenticated;
+grant select on public.vote_totals, public.comment_counts to anon, authenticated;
+grant insert, delete on public.builds to authenticated;
+grant update (title, author, description, heroes, data, tags) on public.builds to authenticated;
+grant insert, update, delete on public.votes to authenticated;
+grant insert, delete on public.comments to authenticated;
+grant select, insert on public.reports to authenticated;
