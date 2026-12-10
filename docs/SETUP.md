@@ -2,7 +2,7 @@
 
 ## 1. Run it locally
 ```bash
-python3 tools/serve.py          # http://127.0.0.1:8765  (no-cache server; never mixes old and new files)
+python3 tools/serve.py          # http://127.0.0.1:8765  (no-cache; community runs OFFLINE so tests never touch the live DB — GQB_LIVE=1 to use it)
 python3 tools/stamp_version.py  # after changing web/: open pages then show "a newer version is available"
 ```
 
