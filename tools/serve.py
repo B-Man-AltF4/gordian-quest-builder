@@ -1,11 +1,14 @@
 """Local dev server for web/ that stops the browser from caching files (avoids mixing old and new JS modules).
 usage: python3 tools/serve.py [port]   (default 8765, binds to 127.0.0.1 only)"""
-import functools, http.server, os, sys
+import functools, http.server, json, os, sys
 
 WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "web")
 
 
-CONFIG_OVERRIDE = os.environ.get("GQB_CONFIG")   # JSON object: serve a generated config.js instead of the real one (tests)
+# config.js served locally. By default the community database is switched OFF (local mode), so local testing can never
+# post to the live site's database. GQB_CONFIG='{"…"}' serves a custom config (tests); GQB_LIVE=1 serves the real web/config.js.
+LOCAL_CONFIG = json.dumps({"supabaseUrl": "", "supabaseAnonKey": "", "githubRepo": "B-Man-AltF4/gordian-quest-builder", "goatcounter": ""})
+CONFIG_OVERRIDE = None if os.environ.get("GQB_LIVE") == "1" else (os.environ.get("GQB_CONFIG") or LOCAL_CONFIG)
 
 
 class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
@@ -34,5 +37,6 @@ if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
     handler = functools.partial(NoCacheHandler, directory=WEB)
     with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as srv:
-        print(f"serving {os.path.abspath(WEB)} on http://127.0.0.1:{port} (no-cache)", flush=True)
+        mode = "LIVE community database" if CONFIG_OVERRIDE is None else ("custom config" if os.environ.get("GQB_CONFIG") else "offline community (local mode)")
+        print(f"serving {os.path.abspath(WEB)} on http://127.0.0.1:{port} (no-cache, {mode})", flush=True)
         srv.serve_forever()
