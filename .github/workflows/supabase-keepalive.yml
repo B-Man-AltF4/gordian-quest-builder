@@ -22,8 +22,9 @@ jobs:
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
           if [ -z "$SUPABASE_URL" ]; then echo "SUPABASE_URL secret not set - skipping"; exit 0; fi
+          # only the apikey header: works for both new "sb_publishable_…" keys and legacy anon JWT keys
           curl -fsS --retry 3 --retry-delay 20 "$SUPABASE_URL/rest/v1/vote_totals?select=build_id&limit=1" \
-            -H "apikey: $SUPABASE_ANON_KEY" -H "Authorization: Bearer $SUPABASE_ANON_KEY" > /dev/null
+            -H "apikey: $SUPABASE_ANON_KEY" > /dev/null
           echo "Supabase pinged"
       - name: Keep this scheduled workflow enabled
         env:
