@@ -144,6 +144,13 @@ for tid, r in talents_raw.items():
     }
     if SE["talents"].get(tid):
         talents[tid]["stats"] = {k: v["flat"] for k, v in SE["talents"][tid].items() if isinstance(v, dict) and "flat" in v}
+# talents without an icon in the extracted art: the site shows the generic talent icon instead of requesting a missing file
+TALENT_ART_DIR = os.path.join(OUT, "..", "assets", "talents")
+if os.path.isdir(TALENT_ART_DIR):
+    _have = {f[:-5] for f in os.listdir(TALENT_ART_DIR)}
+    for _tid, _t in talents.items():
+        if _tid not in _have:
+            _t["noArt"] = True
 dump("talents", talents)
 
 # ---------------- affixes ----------------
