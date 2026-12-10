@@ -1,0 +1,183 @@
+{
+ "rows": [
+  {
+   "label": "10",
+   "tier": 1,
+   "cols": {
+    "str": [
+     "RawStrength",
+     "GoodHealth",
+     "ProficiencyOneHandedMelee"
+    ],
+    "dex": [
+     "Acrobatic",
+     "QuickReactions",
+     "SelfDefense"
+    ],
+    "int": [
+     "Intellectual",
+     "Observant",
+     "ProficiencyWands"
+    ]
+   }
+  },
+  {
+   "label": "12",
+   "tier": 1,
+   "cols": {
+    "str": [
+     "LimitBreak",
+     "FightingSpirit",
+     "VictorysHerald",
+     "ProficiencyShields"
+    ],
+    "dex": [
+     "Stalker",
+     "Opportunist",
+     "ProficiencyRangedWeapons"
+    ],
+    "int": [
+     "CurioAttunement",
+     "ExpandedMind",
+     "StrategicMind",
+     "ProficiencyLightArmor"
+    ]
+   }
+  },
+  {
+   "label": "14",
+   "tier": 1,
+   "cols": {
+    "str": [
+     "Unyielding",
+     "ProficiencyTwoHandedMelee",
+     "ProficiencyHeavyArmor",
+     "BattleRouse"
+    ],
+    "dex": [
+     "ProficiencyMediumArmor",
+     "WellPrepared",
+     "Quickstep",
+     "Mobility"
+    ],
+    "int": [
+     "AnatomicalKnowledge",
+     "ArtOfWar",
+     "ArdentMind",
+     "ProficiencyStaffs"
+    ]
+   }
+  },
+  {
+   "label": "",
+   "tier": 1,
+   "cols": {
+    "str": [
+     "PurposefulMotion",
+     "IronWill"
+    ],
+    "dex": [
+     "ForceInMotion",
+     "QuickThinker"
+    ],
+    "int": [
+     "StrategicForce",
+     "CalculatedActions"
+    ]
+   }
+  },
+  {
+   "label": "16",
+   "tier": 2,
+   "cols": {
+    "str": [
+     "Flamekissed",
+     "BattleHardened",
+     "UnstoppableSwarm",
+     "Regeneration"
+    ],
+    "dex": [
+     "Grounded",
+     "Innoculated",
+     "FeralArmy",
+     "ViciousOnslaught"
+    ],
+    "int": [
+     "Snowwalker",
+     "ExtractedPotential",
+     "LegionCommander",
+     "EldritchGift"
+    ]
+   }
+  },
+  {
+   "label": "19",
+   "tier": 2,
+   "cols": {
+    "str": [
+     "SavageStrikes",
+     "Executioner",
+     "ShieldFighter",
+     "ShortFuse"
+    ],
+    "dex": [
+     "DualWieldMastery",
+     "Alert",
+     "LightFooted",
+     "FromTheShadows"
+    ],
+    "int": [
+     "SoulReaver",
+     "ElementalAegis",
+     "AdaptiveStrategy",
+     "ImpulsiveBehavior"
+    ]
+   }
+  },
+  {
+   "label": "21",
+   "tier": 3,
+   "cols": {
+    "str": [
+     "AdrenalineRush",
+     "StrongFortitude",
+     "ToughAsNails",
+     "RisingTide"
+    ],
+    "dex": [
+     "SurgicalPrecision",
+     "DangerSense",
+     "UncannyReflexes",
+     "MuscleMemory"
+    ],
+    "int": [
+     "HiddenReserves",
+     "Savant",
+     "InnatePower"
+    ]
+   }
+  },
+  {
+   "label": "25",
+   "tier": 3,
+   "cols": {
+    "str": [
+     "Juggernaut",
+     "ControlledRage",
+     "ForceOfNature"
+    ],
+    "dex": [
+     "DeadlyPrecision",
+     "Phantom",
+     "Dynamo"
+    ],
+    "int": [
+     "Hubris",
+     "ArcaneBattery",
+     "OverlordsWill",
+     "Vainglorious"
+    ]
+   }
+  }
+ ]
+}

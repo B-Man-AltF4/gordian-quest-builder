@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Plan Gordian Quest parties: skill grids, talents, gear, runes and decks. Import your game save, compare builds and share them with the community.">
+<meta name="theme-color" content="#121315">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gordian Quest Party Builder">
+<meta property="og:title" content="Gordian Quest Party Builder">
+<meta property="og:description" content="Plan parties with skill grids, talents, gear, runes and decks — import your game save and share builds with the community.">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:url" content="">
+<meta name="twitter:card" content="summary_large_image">
+<title>Gordian Quest Party Builder</title>
+<link rel="icon" href="assets/ui/icn_hero_party.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <a class="brand" href="#/party" title="Gordian Quest Party Builder — home"><img src="assets/ui/icn_hero_party.webp" alt=""><span class="brand-text"><b>Gordian Quest</b><em>Party Builder</em></span></a>
+    <nav class="mainnav" id="mainnav"></nav>
+    <div class="build-actions" id="build-actions"></div>
+  </header>
+  <main id="view"></main>
+  <footer class="site-footer">
+    <span>Fan-made planner for <b>Gordian Quest</b> — not affiliated with or endorsed by Mixed Realms. Gordian Quest, its art and data belong to Mixed Realms.</span>
+    <span>Your parties are saved in this browser. Shortcuts: <kbd>Ctrl</kbd>+<kbd>S</kbd> save · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo · <kbd>Esc</kbd> close dialogs.</span>
+  </footer>
+</div>
+<div id="modal-root"></div>
+<div id="tooltip" class="tooltip" hidden></div>
+<div id="toast" class="toast" hidden></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

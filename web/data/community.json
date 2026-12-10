@@ -1,0 +1,30 @@
+{
+ "sources": {},
+ "tagValues": {
+  "complexity": [
+   "Beginner",
+   "Intermediate",
+   "Advanced"
+  ],
+  "modes": [
+   "Campaign",
+   "Adventure Mode",
+   "Realm: Quick Run",
+   "Realm: Endless Run",
+   "Realm: Daily Challenge",
+   "Realm: Nightmare",
+   "Realm: Solo",
+   "PvP"
+  ],
+  "difficulty": [
+   "Easy",
+   "Normal",
+   "Hard",
+   "Nightmare",
+   "Torment"
+  ],
+  "_note": "estimated=true means the source did not state it; the tag is the curator's estimate and is labelled as such in the UI."
+ },
+ "builds": {},
+ "teams": []
+}

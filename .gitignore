@@ -1,0 +1,16 @@
+# Private / copyrighted material - never publish:
+# real save files
+samples/
+# decompiled game code, raw game data, art pipeline output
+extract/
+*.xapk
+*.apk
+# local tools and build output
+tools/.venv/
+tools/bin/
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+# third-party tool binaries (downloaded, not ours to redistribute)
+Cpp2IL-*

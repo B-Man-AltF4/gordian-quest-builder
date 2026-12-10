@@ -1,0 +1,31 @@
+# Runs on GitHub's servers (nothing runs on your PC). Free Supabase projects pause after 7 days
+# without database activity, so this makes one tiny read twice a week.
+# One-time setup: repo Settings → Secrets and variables → Actions → add SUPABASE_URL and SUPABASE_ANON_KEY
+# (the same public values as web/config.js).
+# GitHub disables scheduled workflows in public repos after 60 days without commits; the last step
+# re-enables this workflow through the API each run, so it keeps going with no maintenance.
+name: supabase-keepalive
+on:
+  schedule:
+    - cron: "17 6 * * 1,4"   # Monday and Thursday 06:17 UTC
+  workflow_dispatch: {}
+permissions:
+  actions: write
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read one row from Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ]; then echo "SUPABASE_URL secret not set - skipping"; exit 0; fi
+          curl -fsS --retry 3 --retry-delay 20 "$SUPABASE_URL/rest/v1/vote_totals?select=build_id&limit=1" \
+            -H "apikey: $SUPABASE_ANON_KEY" -H "Authorization: Bearer $SUPABASE_ANON_KEY" > /dev/null
+          echo "Supabase pinged"
+      - name: Keep this scheduled workflow enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/supabase-keepalive.yml/enable"

@@ -1,0 +1,6673 @@
+{
+ "note": "First two entries of the game's mastery list per card; n = built-in modifiers.",
+ "mods": {
+  "ValueBoost": {
+   "id": 1,
+   "title": "Power",
+   "desc": "Base value increased by 35%."
+  },
+  "Potent": {
+   "id": 4,
+   "title": "Potent",
+   "desc": "Status effects will be applied through Guard.",
+   "kw": "Applied status on this skill ignores *Guard*."
+  },
+  "Intrinsic": {
+   "id": 6,
+   "title": "Intrinsic",
+   "desc": "Start battles with this card in hand.",
+   "kw": "Always draw this card at the start of the battle."
+  },
+  "Sneaky": {
+   "id": 7,
+   "title": "Sneaky",
+   "desc": "Costs 1 less AP the first time you use this skill in a battle. If in Stealth, this bonus is not reset."
+  },
+  "Leech": {
+   "id": 9,
+   "title": "Leech",
+   "desc": "Half of damage done is leeched as HP.\nStat scaling on this skill is reduced by 50%."
+  },
+  "Accurate": {
+   "id": 10,
+   "title": "Accurate",
+   "desc": "Twice as effective at breaking target's Guard.",
+   "kw": "Every point of damage will remove 2 Guard instead of 1."
+  },
+  "LongRange": {
+   "id": 11,
+   "title": "Long Range",
+   "desc": "Can now be targeted on any enemy unit on the field."
+  },
+  "Cantrip": {
+   "id": 12,
+   "title": "Cantrip",
+   "desc": "AP cost reduced to 0. \nStat scaling reduced by 50%."
+  },
+  "Purge": {
+   "id": 13,
+   "title": "Purge",
+   "desc": "Remove a random debuff on self when played."
+  },
+  "Quickened": {
+   "id": 14,
+   "title": "Quickened",
+   "desc": "AP cost is reduced by 1. \nBase value reduced by 60%.\nStat scaling reduced by 50%."
+  },
+  "Intensify": {
+   "id": 15,
+   "title": "Intensify",
+   "desc": "AP cost is increased by 2.\nStat scaling increased by 150%."
+  },
+  "Focus": {
+   "id": 16,
+   "title": "Channel Generator",
+   "desc": "Gain 1 Channel when played.",
+   "kw": "Your next *{0}* Melee Attacks will grant Channel equal to the number of targets hit."
+  },
+  "Cautious": {
+   "id": 17,
+   "title": "Cautious",
+   "desc": "On self discard, gain Guard equal to the number of cards in your draw pile."
+  },
+  "Bravery": {
+   "id": 18,
+   "title": "Bravery",
+   "desc": "On self discard, gain Critical equal to the number of cards in your discard pile."
+  },
+  "Provoke": {
+   "id": 21,
+   "title": "Provoke",
+   "desc": "Target hit by this skill will change their intended target to you."
+  },
+  "Tactical": {
+   "id": 22,
+   "title": "Tactical",
+   "desc": "On manual discard, draw a card."
+  },
+  "Stealthy": {
+   "id": 23,
+   "title": "Stealthy",
+   "desc": "Gain Stealth upon playing this."
+  },
+  "Reach": {
+   "id": 24,
+   "title": "Reach",
+   "desc": "25% increased base damage.\nCan now hit any target in the lane or adjacent lanes."
+  },
+  "PhysicalConversion": {
+   "id": 27,
+   "title": "Physical Conversion",
+   "desc": "Convert damage type to Physical.\n25% increased damage."
+  },
+  "FireConversion": {
+   "id": 28,
+   "title": "Fire Conversion",
+   "desc": "Convert damage type to Fire.\n25% increased damage."
+  },
+  "ColdConversion": {
+   "id": 29,
+   "title": "Cold Conversion",
+   "desc": "Convert damage type to Cold.\n25% increased damage."
+  },
+  "LightningConversion": {
+   "id": 30,
+   "title": "Lightning Conversion",
+   "desc": "Convert damage type to Lightning.\n25% increased damage."
+  },
+  "ChaosConversion": {
+   "id": 31,
+   "title": "Chaos Conversion",
+   "desc": "Convert damage type to Chaos.\n25% increased damage."
+  },
+  "EmpoweredSpell": {
+   "id": 32,
+   "title": "Empowered",
+   "desc": "When played, this skill will consume all Channel charges, with each charge increasing damage by 30%."
+  },
+  "Fury": {
+   "id": 33,
+   "title": "Fury Generator",
+   "desc": "Gain 1 Fury charge when played.\nA Fury charge grants you 40% more damage on your next hit.",
+   "kw": "Fury charges increase the damage of your next hit by 40%."
+  },
+  "Cull": {
+   "id": 35,
+   "title": "Cull",
+   "desc": "Instantly kills target if they are at 10% of their maximum HP or lower."
+  },
+  "Surge1": {
+   "id": 36,
+   "title": "Surge",
+   "desc": "20% chance to gain 1 AP on use."
+  },
+  "Surge2": {
+   "id": 37,
+   "title": "Surge",
+   "desc": "35% chance to gain 1 AP on use."
+  },
+  "Surge3": {
+   "id": 38,
+   "title": "Surge",
+   "desc": "50% chance to gain 1 AP on use."
+  },
+  "RemoveExpend": {
+   "id": 39,
+   "title": "No Expend",
+   "desc": "Skill is no longer Expendable.\nAP cost is increased by 2."
+  },
+  "Retain": {
+   "id": 40,
+   "title": "Retain",
+   "desc": "Remains in hand on turn end. Can be discarded during your turn.",
+   "kw": "Remains in hand on turn end."
+  },
+  "RemoveRetain": {
+   "id": 41,
+   "title": "No Retain",
+   "desc": "No longer retains on turn end.\nBase value increased by 50%.\nStatus stat scaling increased by 25%."
+  },
+  "Concentrated": {
+   "id": 42,
+   "title": "Concentrated",
+   "desc": "Can now only target within the same lane.\nBase values increased by 40%.\nDamage stat scaling increased by 25%."
+  },
+  "Expendable": {
+   "id": 43,
+   "title": "Expend",
+   "desc": "Expend on use.\nBase values increased by 100%.\nDamage stat scaling increased by 100%."
+  },
+  "IncreaseDraw": {
+   "id": 45,
+   "title": "Additional draw",
+   "desc": "Draw 1 more card."
+  },
+  "IncreaseHits": {
+   "id": 46,
+   "title": "Additional hit",
+   "desc": "Hit 1 additional time."
+  },
+  "Piercing": {
+   "id": 47,
+   "title": "Piercing",
+   "desc": "15% increased base damage.\nDamage ignores 50% of target's resist.",
+   "kw": "Damage ignores 50% of target's resist."
+  },
+  "AilmentFocus": {
+   "id": 48,
+   "title": "Status Focus",
+   "desc": "30% increased status value\n50% increased status scaling"
+  },
+  "ReducedAilments": {
+   "id": 49,
+   "title": "Damage Focus",
+   "desc": "25% increased damage value and scaling\n50% reduced status value and scaling"
+  },
+  "Agile": {
+   "id": 50,
+   "title": "Agility Generator",
+   "desc": "Gain 1 Agility charge when played.\nAgility charges reduce the cost of Movement skills and can be consumed for other effects."
+  },
+  "StatusValueBoost": {
+   "id": 51,
+   "title": "Effect Focus",
+   "desc": "Effect value increased by 40%."
+  },
+  "Recall": {
+   "id": 55,
+   "title": "Recall",
+   "desc": "25% increased damage value\n60% chance to shuffle back into draw pile when played."
+  },
+  "Rage": {
+   "id": 56,
+   "title": "Rage",
+   "desc": "When played, this skill will consume all Fury charges, with each charge increasing damage by 40%.",
+   "kw": "Consumes all Fury charges, with each charge increasing damage by 40%."
+  },
+  "Tireless": {
+   "id": 57,
+   "title": "Tireless",
+   "desc": "Fury charges will reduce the AP cost of this skill."
+  },
+  "Impulse": {
+   "id": 58,
+   "title": "Impulse",
+   "desc": "Agility charges will reduce the AP cost of this skill.",
+   "kw": "Agility charges will reduce the AP cost of this skill."
+  },
+  "Nimble": {
+   "id": 59,
+   "title": "Nimble",
+   "desc": "50% chance to expend an Agility charge to return this skill to hand when played.",
+   "kw": "50% chance to expend an Agility charge to return this skill to hand when played."
+  },
+  "Sustain": {
+   "id": 60,
+   "title": "Sustain",
+   "desc": "Consumes all Fury charges, with each charge restoring 2 HP."
+  },
+  "Versatile": {
+   "id": 62,
+   "title": "Versatile",
+   "desc": "This skill's color and stat bonus is always based off your highest stat modifier.",
+   "kw": "This skill's color and stat bonus is always based off your highest stat modifier."
+  },
+  "IncreasedDuration": {
+   "id": 63,
+   "title": "Duration",
+   "desc": "+1 turn to effect duration"
+  },
+  "ReducedTicks": {
+   "id": 64,
+   "title": "Efficacy",
+   "desc": "-1 to ticks required"
+  },
+  "Limited": {
+   "id": 65,
+   "title": "Limited",
+   "kw": "Each copy of this card can only be played once per turn."
+  },
+  "Inspiring": {
+   "id": 66,
+   "title": "Inspiring",
+   "desc": "Gain 1 Inspiration when played."
+  },
+  "AdditionalTarget": {
+   "id": 67,
+   "title": "Additional Target",
+   "desc": "+1 to number of targets"
+  },
+  "AdditionalReveal": {
+   "id": 68,
+   "title": "Additional Reveal",
+   "desc": "+1 to number of Revealed cards"
+  },
+  "Lightweight": {
+   "id": 69,
+   "title": "Lightweight",
+   "desc": "Does not count towards max card draw after the first turn.\nStat scaling reduced by 25%.",
+   "kw": "Does not count towards max card draw after the first turn."
+  },
+  "Dispel": {
+   "id": 70,
+   "title": "Dispel",
+   "desc": "Remove a random buff on target when played."
+  },
+  "Spirited": {
+   "id": 71,
+   "title": "Spirited",
+   "desc": "20% Increased SP gain when using this skill."
+  },
+  "RemoveLimit": {
+   "id": 72,
+   "title": "No Limited",
+   "desc": "Skill is no longer Limited.\nSkill costs SP instead of AP."
+  },
+  "Stratagem": {
+   "id": 73,
+   "title": "Stratagem",
+   "kw": "Automatically appears in hand when you have sufficient SP to play it."
+  },
+  "ChannelledSpell": {
+   "id": 74,
+   "title": "Channelled Spell",
+   "kw": "AP cost is reduced by every point of Channel you have."
+  },
+  "Opener": {
+   "id": 75,
+   "title": "Opener",
+   "kw": "When played, the AP cost of a non Opener in hand is reduced by 1."
+  },
+  "PrimedShot": {
+   "id": 76,
+   "title": "Primed Shot",
+   "kw": "Can be boosted by Arrow cards for additional effects."
+  },
+  "IncreaseStoredDamage": {
+   "id": 77,
+   "title": "Increased stored damage",
+   "desc": "Damage status ailments have 25% increased stat scaling."
+  },
+  "IncreasedPayload": {
+   "id": 78,
+   "title": "Increased Payload",
+   "desc": "Damage status ailments have 50% increased stat scaling."
+  },
+  "Doctrine": {
+   "id": 79,
+   "title": "Doctrine",
+   "desc": "Gain 0.2 SP on turn start."
+  }
+ },
+ "cards": {
+  "AbsorbFire": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "AbyssalOrb": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "ValueBoost",
+    "Dispel"
+   ]
+  },
+  "AbyssalStrike": {
+   "o": [
+    "ValueBoost",
+    "Nimble"
+   ]
+  },
+  "Accelerant": {
+   "o": [
+    "Impulse",
+    "Spirited"
+   ]
+  },
+  "Afterimage": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "Versatile"
+   ]
+  },
+  "Aftershock": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "Alacrity": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Surge1"
+   ]
+  },
+  "AlteredGround": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "RemoveExpend",
+    "Surge1"
+   ]
+  },
+  "Amplify": {
+   "o": [
+    "Lightweight",
+    "Retain"
+   ]
+  },
+  "AnimalCompanion": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "AnimalHerder": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "AnimalInstinct": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "RemoveRetain",
+    "Doctrine"
+   ]
+  },
+  "AnkleTrip": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Dispel",
+    "Nimble"
+   ]
+  },
+  "AnsweredFaith": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "AdditionalReveal"
+   ]
+  },
+  "ApexPredator": {
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "AppliedPoison": {
+   "o": [
+    "Potent",
+    "Impulse"
+   ]
+  },
+  "ArcLightning": {
+   "o": [
+    "ValueBoost",
+    "Focus"
+   ]
+  },
+  "ArcaneAssembly": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Focus",
+    "RemoveExpend"
+   ]
+  },
+  "ArcaneEnhancement": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "RemoveExpend",
+    "Purge"
+   ]
+  },
+  "ArcaneHail": {
+   "o": [
+    "ValueBoost",
+    "Potent"
+   ]
+  },
+  "ArcanePull": {
+   "o": [
+    "Focus",
+    "LongRange"
+   ]
+  },
+  "ArcanePush": {
+   "o": [
+    "Focus",
+    "LongRange"
+   ]
+  },
+  "ArcaneSpear": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "ArcaneSpike": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "ValueBoost",
+    "Dispel"
+   ]
+  },
+  "ArcaneWard": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "RemoveExpend",
+    "Purge"
+   ]
+  },
+  "ArmorCache": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "Purge",
+    "Retain"
+   ]
+  },
+  "ArmorOfFaith": {
+   "o": [
+    "Purge",
+    "Lightweight"
+   ]
+  },
+  "ArmorUp": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "RemoveExpend",
+    "Lightweight"
+   ]
+  },
+  "ArrowCache": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Retain"
+   ]
+  },
+  "ArrowOfJudgement": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "Assassinate": {
+   "o": [
+    "ValueBoost",
+    "Agile"
+   ]
+  },
+  "AssaultAndBattery": {
+   "o": [
+    "Impulse",
+    "Spirited"
+   ]
+  },
+  "Assessment": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "AttackOfOpportunity": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "AvatarsOfNature": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "ValueBoost"
+   ]
+  },
+  "BackKick": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "BackToBack": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Purge"
+   ]
+  },
+  "BackupPlan": {
+   "o": [
+    "Retain",
+    "RemoveExpend"
+   ]
+  },
+  "BackupTrap": {
+   "o": [
+    "Lightweight",
+    "Cautious"
+   ]
+  },
+  "Balefire": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "RemoveExpend",
+    "IncreaseStoredDamage"
+   ]
+  },
+  "BardicExpertise": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "Inspiring"
+   ]
+  },
+  "Barkskin": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "Barricade": {
+   "o": [
+    "RemoveExpend",
+    "Purge"
+   ]
+  },
+  "Barrier": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "Bass": {
+   "n": [
+    "Intrinsic",
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Purge"
+   ]
+  },
+  "BatSwarm": {
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "BatonPass": {
+   "o": [
+    "Lightweight",
+    "Purge"
+   ]
+  },
+  "BattleDrums": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "RemoveExpend"
+   ]
+  },
+  "BattleFormation": {
+   "o": [
+    "Purge",
+    "Retain"
+   ]
+  },
+  "BattleManeuver": {
+   "o": [
+    "Lightweight",
+    "Retain"
+   ]
+  },
+  "BattleOrders": {
+   "o": [
+    "Purge",
+    "Spirited"
+   ]
+  },
+  "BattleTempo": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "RemoveRetain",
+    "Doctrine"
+   ]
+  },
+  "BattlefieldSupport": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "BearHug": {
+   "o": [
+    "ValueBoost",
+    "Potent"
+   ]
+  },
+  "BearTrap": {
+   "o": [
+    "Impulse",
+    "Potent"
+   ]
+  },
+  "BeastAffinity": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "BeastWithin": {
+   "o": [
+    "Lightweight",
+    "Retain"
+   ]
+  },
+  "Beastsong": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveExpend"
+   ]
+  },
+  "BedOfFlowers": {
+   "o": [
+    "Intrinsic",
+    "Purge"
+   ]
+  },
+  "BehaviorChain": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "Benediction": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "Bhavana": {
+   "n": [
+    "ChannelledSpell",
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Purge"
+   ]
+  },
+  "BlackLightning": {
+   "n": [
+    "Rage"
+   ],
+   "o": [
+    "Impulse",
+    "Potent"
+   ]
+  },
+  "BladeFlurry": {
+   "o": [
+    "ValueBoost",
+    "Reach"
+   ]
+  },
+  "BladeMirage": {
+   "n": [
+    "Limited",
+    "Opener"
+   ],
+   "o": [
+    "Purge",
+    "IncreaseHits"
+   ]
+  },
+  "Bladeward": {
+   "o": [
+    "Lightweight",
+    "Agile"
+   ]
+  },
+  "BlastWave": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "BlazingWill": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "ValueBoost",
+    "Potent"
+   ]
+  },
+  "BlessedGolem": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Surge1"
+   ]
+  },
+  "BlessedStrike": {
+   "o": [
+    "ValueBoost",
+    "Accurate"
+   ]
+  },
+  "BlindingDust": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Dispel",
+    "Impulse"
+   ]
+  },
+  "BlindingFlare": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Dispel",
+    "Quickened"
+   ]
+  },
+  "BlindingSwipe": {
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "Blink": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "BlitzSlash": {
+   "n": [
+    "Opener"
+   ],
+   "o": [
+    "ValueBoost",
+    "Accurate"
+   ]
+  },
+  "Blizzard": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "RemoveExpend",
+    "IncreaseStoredDamage"
+   ]
+  },
+  "BloodArts": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Surge1"
+   ]
+  },
+  "BloodBoil": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Purge"
+   ]
+  },
+  "BloodCleansing": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "BloodFervor": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "BloodGush": {
+   "o": [
+    "ValueBoost",
+    "IncreaseHits"
+   ]
+  },
+  "BloodLance": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "BloodOfDevotion": {
+   "o": [
+    "ValueBoost",
+    "Focus"
+   ]
+  },
+  "BloodOfEnmity": {
+   "o": [
+    "ValueBoost",
+    "Focus"
+   ]
+  },
+  "BloodRain": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "BloodReap": {
+   "o": [
+    "RemoveExpend",
+    "Lightweight"
+   ]
+  },
+  "BloodShot": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "BloodSpikes": {
+   "o": [
+    "ValueBoost",
+    "RemoveExpend"
+   ]
+  },
+  "BloodTorture": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "BloodWhip": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "Bloodletting": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Purge",
+    "Dispel"
+   ]
+  },
+  "Bloodsurge": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "Bodyguard": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Spirited"
+   ]
+  },
+  "BolaShot": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "BoneArmor": {
+   "n": [
+    "Versatile"
+   ],
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "BoneBarrier": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "BoneChill": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "BorrowWeapon": {
+   "o": [
+    "RemoveExpend",
+    "Purge"
+   ]
+  },
+  "BouncingHit": {
+   "o": [
+    "ValueBoost",
+    "LongRange"
+   ]
+  },
+  "BowDraw": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Spirited"
+   ]
+  },
+  "Brainstorm": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Lightweight"
+   ]
+  },
+  "BreathCycle": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "Retain",
+    "Surge1"
+   ]
+  },
+  "BringerOfFlame": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Doctrine",
+    "Lightweight"
+   ]
+  },
+  "BullRush": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "Bulwark": {
+   "o": [
+    "RemoveExpend",
+    "Lightweight"
+   ]
+  },
+  "BurningBlood": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "ValueBoost",
+    "Dispel"
+   ]
+  },
+  "CallForBlood": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "CallOut": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "CallToArms": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "CaltropBola": {
+   "o": [
+    "RemoveExpend",
+    "Purge"
+   ]
+  },
+  "Caltrops": {
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "Cappella": {
+   "n": [
+    "Intrinsic"
+   ],
+   "o": [
+    "Purge",
+    "Retain"
+   ]
+  },
+  "Cartwheel": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Surge1"
+   ]
+  },
+  "CausticArrow": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "CausticOrb": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Dispel",
+    "LongRange"
+   ]
+  },
+  "Cauterize": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "CautiousAdvice": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "Celerity": {
+   "o": [
+    "RemoveExpend",
+    "Purge"
+   ]
+  },
+  "CelestialPower": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Spirited"
+   ]
+  },
+  "CelestialWrath": {
+   "o": [
+    "ValueBoost",
+    "EmpoweredSpell"
+   ]
+  },
+  "ChainLightning": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "Impulse",
+    "IncreaseStoredDamage"
+   ]
+  },
+  "Challenge": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "ChargedTraps": {
+   "o": [
+    "Purge",
+    "Spirited"
+   ]
+  },
+  "ChorusOfAbating": {
+   "n": [
+    "Potent",
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Inspiring"
+   ]
+  },
+  "ChorusOfAlacrity": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Inspiring"
+   ]
+  },
+  "ChorusOfCelerity": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Inspiring"
+   ]
+  },
+  "ChorusOfCommunion": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Inspiring"
+   ]
+  },
+  "ChorusOfConfusion": {
+   "n": [
+    "Potent",
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Inspiring"
+   ]
+  },
+  "ChorusOfEmpathy": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Inspiring"
+   ]
+  },
+  "ChorusOfEvocation": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "Inspiring"
+   ]
+  },
+  "ChorusOfGuile": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "Impulse",
+    "RemoveLimit"
+   ]
+  },
+  "ChorusOfIntimidation": {
+   "n": [
+    "Potent",
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Purge"
+   ]
+  },
+  "ChorusOfReflex": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Purge"
+   ]
+  },
+  "ChorusOfSwiftness": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveLimit"
+   ]
+  },
+  "ChorusOfTempest": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Lightweight"
+   ]
+  },
+  "ChorusOfVigor": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Inspiring"
+   ]
+  },
+  "CircleOfAgony": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "ValueBoost",
+    "Dispel"
+   ]
+  },
+  "CircleOfInspiration": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "Circumvent": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "Clarity": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Purge"
+   ]
+  },
+  "CleansingCircle": {
+   "o": [
+    "Retain",
+    "Surge1"
+   ]
+  },
+  "CloneTrap": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Doctrine",
+    "Intrinsic"
+   ]
+  },
+  "Cloudburst": {
+   "n": [
+    "Stratagem",
+    "Potent"
+   ],
+   "o": [
+    "Dispel",
+    "RemoveExpend"
+   ]
+  },
+  "CognitionUpgrade": {
+   "o": [
+    "RemoveExpend",
+    "Purge"
+   ]
+  },
+  "Cohesion": {
+   "o": [
+    "IncreaseDraw",
+    "Spirited"
+   ]
+  },
+  "CombinationStrike": {
+   "n": [
+    "Impulse"
+   ],
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "CommandingAura": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Doctrine",
+    "Lightweight"
+   ]
+  },
+  "CommandingShout": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "Commendment": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "RemoveRetain",
+    "Lightweight"
+   ]
+  },
+  "ConcertPerformance": {
+   "o": [
+    "Retain",
+    "RemoveExpend"
+   ]
+  },
+  "ConditionedReinforcer": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Spirited"
+   ]
+  },
+  "Conduction": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "ConjureAtWill": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Surge1"
+   ]
+  },
+  "ConjureBarrage": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "Retain",
+    "Surge1"
+   ]
+  },
+  "ConjureBlades": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Retain"
+   ]
+  },
+  "ConjureObject": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "Surge1",
+    "IncreaseDraw"
+   ]
+  },
+  "Conveyance": {
+   "o": [
+    "Focus",
+    "Spirited"
+   ]
+  },
+  "CoreFoundation": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Tactical"
+   ]
+  },
+  "CorrosiveSpit": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "CoverFire": {
+   "o": [
+    "Lightweight",
+    "Potent"
+   ]
+  },
+  "CovertActions": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "CreateRock": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Retain"
+   ]
+  },
+  "CrimsonPulse": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "CrimsonRitual": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "CrimsonShield": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "CrimsonTides": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "RemoveExpend",
+    "Potent"
+   ]
+  },
+  "CrimsonVortex": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "CriticalAim": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "CrossHatch": {
+   "o": [
+    "ValueBoost",
+    "Surge2"
+   ]
+  },
+  "Crush": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "CureAilments": {
+   "o": [
+    "Focus",
+    "Cantrip"
+   ]
+  },
+  "DaggerProficiency": {
+   "o": [
+    "Doctrine",
+    "Lightweight"
+   ]
+  },
+  "DarkFire": {
+   "n": [
+    "Rage"
+   ],
+   "o": [
+    "ValueBoost",
+    "Concentrated"
+   ]
+  },
+  "DarkWind": {
+   "o": [
+    "ValueBoost",
+    "Agile"
+   ]
+  },
+  "DazzlingLights": {
+   "o": [
+    "ValueBoost",
+    "Potent"
+   ]
+  },
+  "DeadlyGrace": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "Lightweight",
+    "Agile"
+   ]
+  },
+  "DeadlyGyre": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Doctrine",
+    "Lightweight"
+   ]
+  },
+  "DebilitatingBolt": {
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "DeepBond": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "Deflect": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "Deliverance": {
+   "o": [
+    "Retain",
+    "RemoveExpend"
+   ]
+  },
+  "Desecrate": {
+   "o": [
+    "Tireless",
+    "Surge3"
+   ]
+  },
+  "Detritus": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Tactical"
+   ]
+  },
+  "Devastate": {
+   "n": [
+    "Rage",
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveLimit"
+   ]
+  },
+  "Devotion": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "DexterousHandling": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Surge1"
+   ]
+  },
+  "DiamondSkin": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "DirectTurret": {
+   "o": [
+    "Quickened",
+    "Retain"
+   ]
+  },
+  "Discipline": {
+   "o": [
+    "Retain",
+    "RemoveExpend"
+   ]
+  },
+  "Discombobulate": {
+   "n": [
+    "Potent",
+    "Stratagem"
+   ],
+   "o": [
+    "Dispel",
+    "Surge1"
+   ]
+  },
+  "DisorientingTrap": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "Dispel": {
+   "o": [
+    "StatusValueBoost",
+    "Retain"
+   ]
+  },
+  "Dissonance": {
+   "n": [
+    "Potent",
+    "Stratagem"
+   ],
+   "o": [
+    "Surge1",
+    "Purge"
+   ]
+  },
+  "Distract": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Dispel",
+    "Concentrated"
+   ]
+  },
+  "DivineForm": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "Lightweight",
+    "Purge"
+   ]
+  },
+  "DivineHammer": {
+   "o": [
+    "ValueBoost",
+    "Tireless"
+   ]
+  },
+  "DivinePower": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "DivineShield": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "DivineStrike": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveLimit"
+   ]
+  },
+  "DivineSurge": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "DivingZone": {
+   "n": [
+    "Rage"
+   ],
+   "o": [
+    "ValueBoost",
+    "Cull"
+   ]
+  },
+  "Dodge": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "DominantRoar": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveLimit"
+   ]
+  },
+  "DominantSwipe": {
+   "o": [
+    "ValueBoost",
+    "Potent"
+   ]
+  },
+  "DominatingWill": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "DoubleCast": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Purge"
+   ]
+  },
+  "DoubleFang": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "DoubleShot": {
+   "n": [
+    "PrimedShot"
+   ],
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "DoubleSlash": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "DoubleTrap": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "DragonForm": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "RemoveRetain",
+    "Lightweight"
+   ]
+  },
+  "DrawLife": {
+   "n": [
+    "Intrinsic",
+    "Potent"
+   ],
+   "o": [
+    "Purge",
+    "Dispel"
+   ]
+  },
+  "DrillHit": {
+   "n": [
+    "Piercing"
+   ],
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "DualWield": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Purge"
+   ]
+  },
+  "Duel": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "DuoAttack": {
+   "o": [
+    "ValueBoost",
+    "Reach"
+   ]
+  },
+  "DuoCapture": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "DuoDefense": {
+   "o": [
+    "Impulse",
+    "Lightweight"
+   ]
+  },
+  "DuoOffense": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Doctrine",
+    "Lightweight"
+   ]
+  },
+  "DuoSkirmish": {
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "DuoTactics": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "IncreaseDraw",
+    "Lightweight"
+   ]
+  },
+  "DynamiteBola": {
+   "n": [
+    "Limited",
+    "Potent"
+   ],
+   "o": [
+    "Recall",
+    "RemoveLimit"
+   ]
+  },
+  "Dysplasia": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Dispel",
+    "Nimble"
+   ]
+  },
+  "EarthCascade": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "ValueBoost",
+    "Concentrated"
+   ]
+  },
+  "EarthCover": {
+   "o": [
+    "Impulse",
+    "Lightweight"
+   ]
+  },
+  "EarthJolt": {
+   "o": [
+    "ValueBoost",
+    "EmpoweredSpell"
+   ]
+  },
+  "Earthquake": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "EdgeDivide": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "EfficientBaiting": {
+   "o": [
+    "LongRange",
+    "Retain"
+   ]
+  },
+  "EfficientSwordplay": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Surge1"
+   ]
+  },
+  "Embankment": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "EmergencyUpgrade": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "Empower": {
+   "o": [
+    "Focus",
+    "Spirited"
+   ]
+  },
+  "EnGarde": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveLimit"
+   ]
+  },
+  "EnchantedAmmo": {
+   "o": [
+    "ValueBoost",
+    "Quickened"
+   ]
+  },
+  "Encore": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Surge1",
+    "Purge"
+   ]
+  },
+  "Endure": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "Energize": {
+   "o": [
+    "Purge",
+    "Spirited"
+   ]
+  },
+  "EnergyOfBlood": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "RemoveRetain",
+    "Doctrine"
+   ]
+  },
+  "EnergyTap": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Doctrine",
+    "Intrinsic"
+   ]
+  },
+  "Enervate": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Dispel",
+    "LongRange"
+   ]
+  },
+  "EngineerSupport": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "Enlightenment": {
+   "o": [
+    "ValueBoost",
+    "RemoveExpend"
+   ]
+  },
+  "Epicenter": {
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "Epidemic": {
+   "o": [
+    "ValueBoost",
+    "Accurate"
+   ]
+  },
+  "EruptingTide": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "EssenceOfStrength": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveExpend"
+   ]
+  },
+  "EternalPain": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "Etude": {
+   "n": [
+    "Intrinsic"
+   ],
+   "o": [
+    "Purge",
+    "Retain"
+   ]
+  },
+  "Evasive": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Doctrine",
+    "Intrinsic"
+   ]
+  },
+  "Eviscerate": {
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "Exhume": {
+   "o": [
+    "Retain",
+    "RemoveExpend"
+   ]
+  },
+  "Explosion": {
+   "n": [
+    "ChannelledSpell",
+    "Potent"
+   ],
+   "o": [
+    "Tireless",
+    "Surge2"
+   ]
+  },
+  "ExplosiveBola": {
+   "o": [
+    "ValueBoost",
+    "Potent"
+   ]
+  },
+  "ExplosiveHit": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "ExplosiveMine": {
+   "o": [
+    "ValueBoost",
+    "Concentrated"
+   ]
+  },
+  "ExplosiveRocks": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "Expunge": {
+   "o": [
+    "Purge",
+    "Retain"
+   ]
+  },
+  "ExtinctionOfBehavior": {
+   "o": [
+    "ValueBoost",
+    "RemoveExpend"
+   ]
+  },
+  "ExtraAmmo": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "EyeOfTheStorm": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "EyesOfTheHawk": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "EyesOfTheWolf": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "IncreaseDraw"
+   ]
+  },
+  "FadeToShadows": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveLimit"
+   ]
+  },
+  "Fadeaway": {
+   "o": [
+    "ValueBoost",
+    "Agile"
+   ]
+  },
+  "FaithAndSteel": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "ValueBoost"
+   ]
+  },
+  "FanOfKnives": {
+   "o": [
+    "Impulse",
+    "ValueBoost"
+   ]
+  },
+  "FarShot": {
+   "n": [
+    "PrimedShot"
+   ],
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "Feint": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "FeralInstinct": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "FeralLeap": {
+   "o": [
+    "ValueBoost",
+    "Surge1"
+   ]
+  },
+  "FerociousBlow": {
+   "n": [
+    "Rage"
+   ],
+   "o": [
+    "ValueBoost",
+    "Piercing"
+   ]
+  },
+  "FieldAwareness": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "FinalVerse": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "Retain",
+    "Surge1"
+   ]
+  },
+  "FinaleStrike": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "FinalizePlan": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Lightweight",
+    "Retain"
+   ]
+  },
+  "Firestorm": {
+   "n": [
+    "Potent",
+    "ChannelledSpell"
+   ],
+   "o": [
+    "RemoveExpend",
+    "IncreaseHits"
+   ]
+  },
+  "FistAndSteel": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "ValueBoost"
+   ]
+  },
+  "FistsOfThunder": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveLimit"
+   ]
+  },
+  "FlameDash": {
+   "o": [
+    "Focus",
+    "Surge1"
+   ]
+  },
+  "FlameInfusion": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "FlamePillar": {
+   "o": [
+    "Intrinsic",
+    "Purge"
+   ]
+  },
+  "FlameShield": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "FlamingGrasp": {
+   "o": [
+    "ValueBoost",
+    "Focus"
+   ]
+  },
+  "FlankingBola": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "FlankingStrike": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "Versatile"
+   ]
+  },
+  "Flash": {
+   "n": [
+    "Limited",
+    "ChannelledSpell"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Purge"
+   ]
+  },
+  "FlashBolt": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Cautious"
+   ]
+  },
+  "FlashCut": {
+   "n": [
+    "Opener"
+   ],
+   "o": [
+    "ValueBoost",
+    "Reach"
+   ]
+  },
+  "FlayingSpike": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "FleshWhip": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "FlexibleDesign": {
+   "o": [
+    "Lightweight",
+    "Purge"
+   ]
+  },
+  "Fling": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Dispel",
+    "LongRange"
+   ]
+  },
+  "FlowOfBlood": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "FlowOfChi": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Tactical"
+   ]
+  },
+  "FlowOfEarth": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "Bravery"
+   ]
+  },
+  "FluidDefense": {
+   "o": [
+    "RemoveExpend",
+    "Purge"
+   ]
+  },
+  "FlurryOfSwipes": {
+   "o": [
+    "Impulse",
+    "IncreaseHits"
+   ]
+  },
+  "FocusTarget": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "FogOfWar": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "FollowThrough": {
+   "o": [
+    "ValueBoost",
+    "Tireless"
+   ]
+  },
+  "ForceArmor": {
+   "o": [
+    "RemoveExpend",
+    "Focus"
+   ]
+  },
+  "ForceOfMind": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Surge1"
+   ]
+  },
+  "ForceSphere": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveExpend"
+   ]
+  },
+  "ForceWave": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveLimit"
+   ]
+  },
+  "ForcefulSwipe": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "Foresight": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveLimit"
+   ]
+  },
+  "Forfeiture": {
+   "o": [
+    "Tireless",
+    "Surge2"
+   ]
+  },
+  "ForkedThought": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "Focus",
+    "Retain"
+   ]
+  },
+  "FormlessLauncher": {
+   "o": [
+    "Cull",
+    "Accurate"
+   ]
+  },
+  "FourSidedFists": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "FreezeMine": {
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "FrostBeam": {
+   "o": [
+    "ValueBoost",
+    "Potent"
+   ]
+  },
+  "FrostBolt": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "ValueBoost",
+    "Dispel"
+   ]
+  },
+  "Frostwind": {
+   "n": [
+    "Retain",
+    "Potent"
+   ],
+   "o": [
+    "Doctrine",
+    "Lightweight"
+   ]
+  },
+  "FullMoon": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "FullyWindedHit": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "FuryTotem": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "FutureEcho": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "FutureSight": {
+   "o": [
+    "Focus",
+    "Spirited"
+   ]
+  },
+  "GasTraps": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "GeomanticProphecy": {
+   "o": [
+    "Purge",
+    "Retain"
+   ]
+  },
+  "Ghost": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "GiftOfTheEarth": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "RemoveExpend",
+    "Surge1"
+   ]
+  },
+  "GlacialSpikes": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "ValueBoost",
+    "Concentrated"
+   ]
+  },
+  "GlassCannon": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "RemoveRetain",
+    "Doctrine"
+   ]
+  },
+  "GoodTidings": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "GravBlast": {
+   "o": [
+    "RemoveExpend",
+    "Purge"
+   ]
+  },
+  "GravitySurge": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveExpend"
+   ]
+  },
+  "GreaterBarrier": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "Grit": {
+   "o": [
+    "ValueBoost",
+    "Retain"
+   ]
+  },
+  "GroundSmash": {
+   "o": [
+    "ValueBoost",
+    "Cull"
+   ]
+  },
+  "Grow": {
+   "o": [
+    "Focus",
+    "Lightweight"
+   ]
+  },
+  "GuardBreak": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "GuidedHit": {
+   "n": [
+    "Accurate"
+   ],
+   "o": [
+    "ValueBoost",
+    "Quickened"
+   ]
+  },
+  "Guillotine": {
+   "o": [
+    "ValueBoost",
+    "Reach"
+   ]
+  },
+  "Haemorrhage": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "HairTrigger": {
+   "n": [
+    "Nimble",
+    "Lightweight"
+   ],
+   "o": [
+    "Purge",
+    "LongRange"
+   ]
+  },
+  "HammerStrike": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveLimit"
+   ]
+  },
+  "HandCannon": {
+   "o": [
+    "ValueBoost",
+    "Tireless"
+   ]
+  },
+  "HardenBody": {
+   "o": [
+    "ValueBoost",
+    "IncreaseDraw"
+   ]
+  },
+  "Harmonize": {
+   "o": [
+    "Lightweight",
+    "Purge"
+   ]
+  },
+  "Harpoon": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveLimit"
+   ]
+  },
+  "HasteUpgrade": {
+   "o": [
+    "RemoveExpend",
+    "Purge"
+   ]
+  },
+  "HastyInvocation": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Surge1"
+   ]
+  },
+  "HeadPummel": {
+   "o": [
+    "ValueBoost",
+    "IncreaseHits"
+   ]
+  },
+  "HealingWisps": {
+   "o": [
+    "ValueBoost",
+    "Focus"
+   ]
+  },
+  "HeartOfWinter": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Surge1"
+   ]
+  },
+  "HeavyArrow": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "HeavyBlock": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "HeavyBlow": {
+   "o": [
+    "ValueBoost",
+    "Potent"
+   ]
+  },
+  "HeavyBola": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "HeavyBoomerang": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "HeavyFang": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "HeavyFist": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "HeavySunder": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "Hemophilia": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "LongRange",
+    "Dispel"
+   ]
+  },
+  "Hemostasis": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "RemoveRetain",
+    "Doctrine"
+   ]
+  },
+  "Herd": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "Heroism": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "HiddenBlade": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "IncreaseDraw"
+   ]
+  },
+  "HolisticCare": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Tactical"
+   ]
+  },
+  "HolyBastion": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveExpend"
+   ]
+  },
+  "HolyBolt": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "HolyForce": {
+   "o": [
+    "ValueBoost",
+    "Reach"
+   ]
+  },
+  "HolyWave": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveLimit"
+   ]
+  },
+  "HuntersAversion": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Bravery"
+   ]
+  },
+  "HuntersCache": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "Purge",
+    "Retain"
+   ]
+  },
+  "HuntersPursue": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Tactical"
+   ]
+  },
+  "HuntersVigil": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "HuntingMarksman": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Surge1"
+   ]
+  },
+  "HurlJavelin": {
+   "o": [
+    "ValueBoost",
+    "Potent"
+   ]
+  },
+  "HurricaneRush": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "Hypothermia": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Surge1"
+   ]
+  },
+  "IceNova": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "ValueBoost",
+    "Concentrated"
+   ]
+  },
+  "IceShard": {
+   "o": [
+    "ValueBoost",
+    "Focus"
+   ]
+  },
+  "IceShield": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "ImmunityAura": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Spirited"
+   ]
+  },
+  "ImpalingShot": {
+   "n": [
+    "PrimedShot"
+   ],
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "Impart": {
+   "o": [
+    "Purge",
+    "Spirited"
+   ]
+  },
+  "ImprovedAmmo": {
+   "o": [
+    "ValueBoost",
+    "Nimble"
+   ]
+  },
+  "ImprovedArrow": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "ImprovedQuiver": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "ImprovisedTraps": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "Incinerate": {
+   "o": [
+    "RemoveExpend",
+    "Potent"
+   ]
+  },
+  "Incite": {
+   "o": [
+    "Lightweight",
+    "Purge"
+   ]
+  },
+  "IndomitableWill": {
+   "o": [
+    "Purge",
+    "Lightweight"
+   ]
+  },
+  "InfernoArrow": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "Inflame": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Dispel",
+    "LongRange"
+   ]
+  },
+  "InnerHarmony": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Surge1"
+   ]
+  },
+  "InnerRadiance": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "InnerResonance": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Surge1"
+   ]
+  },
+  "InnerStrength": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "Insight": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "IntelCache": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "Purge",
+    "Retain"
+   ]
+  },
+  "Intervention": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "IntroOfCharming": {
+   "o": [
+    "Lightweight",
+    "Surge1"
+   ]
+  },
+  "IntroOfMystique": {
+   "n": [
+    "Intrinsic"
+   ],
+   "o": [
+    "Surge1",
+    "IncreaseDraw"
+   ]
+  },
+  "IntroOfSwiftness": {
+   "n": [
+    "Intrinsic"
+   ],
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "IntroOfVigor": {
+   "n": [
+    "Intrinsic"
+   ],
+   "o": [
+    "Surge1",
+    "IncreaseDraw"
+   ]
+  },
+  "IntroOfVitriol": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "IntroOfZephyr": {
+   "o": [
+    "Impulse",
+    "Lightweight"
+   ]
+  },
+  "IntruderAlert": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "InventiveSolutions": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Retain"
+   ]
+  },
+  "InvigorationUpgrade": {
+   "o": [
+    "RemoveExpend",
+    "Purge"
+   ]
+  },
+  "InvokerOfBlades": {
+   "o": [
+    "ValueBoost",
+    "Agile"
+   ]
+  },
+  "IronAdvance": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Purge"
+   ]
+  },
+  "JackOfAllTrades": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Lightweight",
+    "Dispel"
+   ]
+  },
+  "JumpSlash": {
+   "o": [
+    "Agile",
+    "Surge2"
+   ]
+  },
+  "JustLikeOldTimes": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "Retain"
+   ]
+  },
+  "Karuna": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "KeenStrike": {
+   "n": [
+    "Opener"
+   ],
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "KillStreak": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Surge1"
+   ]
+  },
+  "KillTally": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Purge"
+   ]
+  },
+  "KineticBlow": {
+   "o": [
+    "ValueBoost",
+    "Surge2"
+   ]
+  },
+  "KineticConversion": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Bravery"
+   ]
+  },
+  "KnowledgeOfTheLands": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Doctrine",
+    "Intrinsic"
+   ]
+  },
+  "LakeOfBlood": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "Surge3",
+    "IncreasedDuration"
+   ]
+  },
+  "Landslide": {
+   "o": [
+    "Impulse",
+    "Potent"
+   ]
+  },
+  "LatentPower": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Surge1"
+   ]
+  },
+  "LauncherSetup": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "LayOnHands": {
+   "o": [
+    "ValueBoost",
+    "Focus"
+   ]
+  },
+  "LeafInTheWind": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "LeopardForm": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "LifeDrain": {
+   "o": [
+    "ValueBoost",
+    "Tireless"
+   ]
+  },
+  "LifeSurge": {
+   "o": [
+    "Lightweight",
+    "Fury"
+   ]
+  },
+  "LightKick": {
+   "o": [
+    "ValueBoost",
+    "Fury"
+   ]
+  },
+  "LightStep": {
+   "o": [
+    "ValueBoost",
+    "Agile"
+   ]
+  },
+  "LightningBolt": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "Impulse",
+    "Nimble"
+   ]
+  },
+  "LightningShatter": {
+   "n": [
+    "Potent",
+    "ChannelledSpell"
+   ],
+   "o": [
+    "Impulse",
+    "Dispel"
+   ]
+  },
+  "LightningSplit": {
+   "o": [
+    "ValueBoost",
+    "Potent"
+   ]
+  },
+  "LightweightArrow": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "LocusOfPower": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "LoneWolves": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Purge"
+   ]
+  },
+  "LongShot": {
+   "n": [
+    "PrimedShot"
+   ],
+   "o": [
+    "Impulse",
+    "Spirited"
+   ]
+  },
+  "LotusForm": {
+   "o": [
+    "Lightweight",
+    "Agile"
+   ]
+  },
+  "Lucidity": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "LuminousMind": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "Lunge": {
+   "o": [
+    "ValueBoost",
+    "Agile"
+   ]
+  },
+  "Lure": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "MagicMissile": {
+   "o": [
+    "ValueBoost",
+    "Focus"
+   ]
+  },
+  "MagicSword": {
+   "o": [
+    "ValueBoost",
+    "Focus"
+   ]
+  },
+  "Maim": {
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "Malice": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "ManTurret": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "ManaBurn": {
+   "o": [
+    "ValueBoost",
+    "EmpoweredSpell"
+   ]
+  },
+  "ManaCharge": {
+   "o": [
+    "Purge",
+    "Lightweight"
+   ]
+  },
+  "ManaConduit": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Doctrine",
+    "Intrinsic"
+   ]
+  },
+  "ManaReserve": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "ManaShield": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "ManaSiphon": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "ManaTempest": {
+   "o": [
+    "Intrinsic",
+    "Purge"
+   ]
+  },
+  "ManaTransfer": {
+   "o": [
+    "Purge",
+    "Retain"
+   ]
+  },
+  "MarkTarget": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Purge",
+    "Dispel"
+   ]
+  },
+  "MassSurge": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Dispel",
+    "Concentrated"
+   ]
+  },
+  "MasterOfBear": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "MasterOfHawks": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "MasterOfTheLands": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "RemoveExpend",
+    "Surge2"
+   ]
+  },
+  "MasterOfWolves": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "RemoveRetain",
+    "Doctrine"
+   ]
+  },
+  "MastersToolkit": {
+   "o": [
+    "RemoveExpend",
+    "Lightweight"
+   ]
+  },
+  "MeatShield": {
+   "o": [
+    "Agile",
+    "Spirited"
+   ]
+  },
+  "MegaFist": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "MelodicVerse": {
+   "o": [
+    "Purge",
+    "Retain"
+   ]
+  },
+  "Meltdown": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "Mend": {
+   "o": [
+    "ValueBoost",
+    "Focus"
+   ]
+  },
+  "MercyKill": {
+   "o": [
+    "Purge",
+    "Retain"
+   ]
+  },
+  "MirrorArchers": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Purge"
+   ]
+  },
+  "MoltenCrust": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "MoltenFist": {
+   "o": [
+    "ValueBoost",
+    "Reach"
+   ]
+  },
+  "MoltenLava": {
+   "o": [
+    "Tireless",
+    "StatusValueBoost"
+   ]
+  },
+  "MoltenPillar": {
+   "o": [
+    "ValueBoost",
+    "Potent"
+   ]
+  },
+  "MoltenRock": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Cautious"
+   ]
+  },
+  "MomentOfCourage": {
+   "o": [
+    "AilmentFocus",
+    "Spirited"
+   ]
+  },
+  "Momentum": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "RemoveRetain",
+    "Doctrine"
+   ]
+  },
+  "MoveEarth": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "MultiMissile": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Surge1"
+   ]
+  },
+  "MultiPellets": {
+   "o": [
+    "Tireless",
+    "Retain"
+   ]
+  },
+  "MultiTrap": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "RemoveRetain",
+    "Lightweight"
+   ]
+  },
+  "Multishot": {
+   "n": [
+    "PrimedShot"
+   ],
+   "o": [
+    "Impulse",
+    "ValueBoost"
+   ]
+  },
+  "MuscleMemory": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Tactical"
+   ]
+  },
+  "MusicOfEmotion": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Doctrine",
+    "Intrinsic"
+   ]
+  },
+  "MusicOfEnergizing": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Doctrine",
+    "Lightweight"
+   ]
+  },
+  "MusicOfInvigoration": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Doctrine",
+    "Intrinsic"
+   ]
+  },
+  "NaturalOrder": {
+   "n": [
+    "Retain",
+    "Stratagem"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "NaturalState": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveLimit"
+   ]
+  },
+  "Naturalist": {
+   "o": [
+    "ValueBoost",
+    "Retain"
+   ]
+  },
+  "NaturalisticObservation": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Dispel",
+    "Quickened"
+   ]
+  },
+  "Naturalize": {
+   "o": [
+    "Intrinsic",
+    "Purge"
+   ]
+  },
+  "NaturesBounty": {
+   "o": [
+    "Intrinsic",
+    "Purge"
+   ]
+  },
+  "NaturesFlow": {
+   "o": [
+    "Intrinsic",
+    "Purge"
+   ]
+  },
+  "NaturesGuardians": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "RemoveExpend"
+   ]
+  },
+  "NaturesIre": {
+   "n": [
+    "Limited",
+    "Potent"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Dispel"
+   ]
+  },
+  "NaturesLull": {
+   "n": [
+    "Potent",
+    "Stratagem"
+   ],
+   "o": [
+    "Purge",
+    "Dispel"
+   ]
+  },
+  "Necrosis": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "LongRange",
+    "Impulse"
+   ]
+  },
+  "NooseTrap": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "NoxiousAmmo": {
+   "o": [
+    "IncreaseHits",
+    "StatusValueBoost"
+   ]
+  },
+  "NoxiousBomb": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Dispel",
+    "LongRange"
+   ]
+  },
+  "Oblation": {
+   "o": [
+    "Lightweight",
+    "Retain"
+   ]
+  },
+  "Observe": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "OffensivePreparation": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Surge1"
+   ]
+  },
+  "OnMyCommand": {
+   "o": [
+    "Lightweight",
+    "Purge"
+   ]
+  },
+  "OneTwoPunch": {
+   "o": [
+    "ValueBoost",
+    "Fury"
+   ]
+  },
+  "OneUp": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Purge"
+   ]
+  },
+  "OpenWound": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "ValueBoost",
+    "Dispel"
+   ]
+  },
+  "OperantConditioning": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "OpportuneMoment": {
+   "n": [
+    "Retain",
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Lightweight"
+   ]
+  },
+  "OpposingPlans": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Purge"
+   ]
+  },
+  "OpticBeam": {
+   "o": [
+    "ValueBoost",
+    "Cull"
+   ]
+  },
+  "OrderOfBlood": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "Overdrive": {
+   "o": [
+    "Retain",
+    "RemoveExpend"
+   ]
+  },
+  "Overgrowth": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Impulse",
+    "Dispel"
+   ]
+  },
+  "OverwhelmingWill": {
+   "n": [
+    "ChannelledSpell",
+    "Limited"
+   ],
+   "o": [
+    "Impulse",
+    "RemoveLimit"
+   ]
+  },
+  "ParagonsOfPeace": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "ValueBoost"
+   ]
+  },
+  "Parry": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "ParryingPalm": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "PartTheReeds": {
+   "o": [
+    "ValueBoost",
+    "Tireless"
+   ]
+  },
+  "Penitence": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "Purge",
+    "RemoveLimit"
+   ]
+  },
+  "PerfectForm": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "Perseverance": {
+   "o": [
+    "ValueBoost",
+    "Tireless"
+   ]
+  },
+  "PetrifiedBlood": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Surge1"
+   ]
+  },
+  "PhantomEdge": {
+   "o": [
+    "ValueBoost",
+    "IncreaseHits"
+   ]
+  },
+  "PinningArrow": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "Pitchfork": {
+   "o": [
+    "ValueBoost",
+    "Potent"
+   ]
+  },
+  "PivotingSlash": {
+   "o": [
+    "ValueBoost",
+    "Surge2"
+   ]
+  },
+  "PlanAhead": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Surge1",
+    "Purge"
+   ]
+  },
+  "Ploy": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "IncreaseDraw"
+   ]
+  },
+  "PlungingKick": {
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "PoisonEdge": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Cautious"
+   ]
+  },
+  "PoisonFang": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "PoisonLacedTrap": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "IncreasedPayload",
+    "LongRange"
+   ]
+  },
+  "PoisonPools": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "PoisonTalon": {
+   "o": [
+    "RemoveExpend",
+    "Spirited"
+   ]
+  },
+  "PoisonThorns": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "PommelStrike": {
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "PoolOfBlood": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "Cantrip",
+    "Surge1"
+   ]
+  },
+  "PositiveReinforcement": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "PowerAttack": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "PowerOfBlood": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "Prayer": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "Lightweight",
+    "Retain"
+   ]
+  },
+  "PreciseBolt": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Cautious"
+   ]
+  },
+  "PreciseSwing": {
+   "n": [
+    "Accurate"
+   ],
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "Precognition": {
+   "o": [
+    "Lightweight",
+    "Focus"
+   ]
+  },
+  "PreemptiveAction": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Lightweight"
+   ]
+  },
+  "PreparedAttack": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Surge1"
+   ]
+  },
+  "PressTheAttack": {
+   "o": [
+    "ValueBoost",
+    "Reach"
+   ]
+  },
+  "PrimalAspect": {
+   "o": [
+    "StatusValueBoost",
+    "IncreasedDuration"
+   ]
+  },
+  "ProliferatePain": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Doctrine",
+    "Intrinsic"
+   ]
+  },
+  "PropitiousPositions": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "ProtectionUpgrade": {
+   "o": [
+    "ValueBoost",
+    "RemoveExpend"
+   ]
+  },
+  "ProtectiveFormation": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "ValueBoost"
+   ]
+  },
+  "Providence": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "Prowl": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "Puncture": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "ValueBoost",
+    "IncreaseHits"
+   ]
+  },
+  "PuncturingArrow": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "PunitiveShot": {
+   "n": [
+    "PrimedShot"
+   ],
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "PurifyQi": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "QiCircle": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "QiOrb": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "QiShot": {
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "QiStrike": {
+   "o": [
+    "ValueBoost",
+    "Potent"
+   ]
+  },
+  "QiSurge": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "IncreaseDraw"
+   ]
+  },
+  "QuickBarrier": {
+   "o": [
+    "ValueBoost",
+    "Focus"
+   ]
+  },
+  "QuickDraw": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "IncreaseDraw"
+   ]
+  },
+  "QuickFist": {
+   "n": [
+    "Agile"
+   ],
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "QuickRepair": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "QuickShot": {
+   "n": [
+    "PrimedShot"
+   ],
+   "o": [
+    "ValueBoost",
+    "Nimble"
+   ]
+  },
+  "QuickSlide": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Spirited"
+   ]
+  },
+  "QuickTempo": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "QuickTrap": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "Radiance": {
+   "o": [
+    "Lightweight",
+    "Purge"
+   ]
+  },
+  "RadiantFists": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "RainOfArrows": {
+   "n": [
+    "PrimedShot"
+   ],
+   "o": [
+    "ValueBoost",
+    "IncreaseHits"
+   ]
+  },
+  "RaiseSkeleton": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Focus"
+   ]
+  },
+  "Rally": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Spirited"
+   ]
+  },
+  "Rap": {
+   "o": [
+    "Purge",
+    "Retain"
+   ]
+  },
+  "RapVerse": {
+   "o": [
+    "RemoveExpend",
+    "Purge"
+   ]
+  },
+  "RavenousCatch": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "ReadyCheck": {
+   "o": [
+    "Impulse",
+    "Spirited"
+   ]
+  },
+  "ReadyForBattle": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "ReboundingBola": {
+   "o": [
+    "Concentrated",
+    "Tireless"
+   ]
+  },
+  "ReboundingHit": {
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "Recede": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "RecycleTrap": {
+   "o": [
+    "RemoveExpend",
+    "Purge"
+   ]
+  },
+  "Redirection": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "Reflect": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "RemoveRetain",
+    "Doctrine"
+   ]
+  },
+  "Reformulate": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Surge1"
+   ]
+  },
+  "RegenUpgrade": {
+   "o": [
+    "ValueBoost",
+    "RemoveExpend"
+   ]
+  },
+  "Reinforce": {
+   "o": [
+    "RemoveExpend",
+    "Spirited"
+   ]
+  },
+  "ReinforceTrap": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "RejuvenatingFist": {
+   "o": [
+    "ValueBoost",
+    "Reach"
+   ]
+  },
+  "Relinquish": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "Rend": {
+   "o": [
+    "ValueBoost",
+    "Potent"
+   ]
+  },
+  "Reorganise": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "Purge",
+    "Lightweight"
+   ]
+  },
+  "Reorient": {
+   "o": [
+    "Lightweight",
+    "Retain"
+   ]
+  },
+  "RepairConstruct": {
+   "o": [
+    "ValueBoost",
+    "Tireless"
+   ]
+  },
+  "Replete": {
+   "o": [
+    "Surge1",
+    "Retain"
+   ]
+  },
+  "Reprisal": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Doctrine",
+    "Lightweight"
+   ]
+  },
+  "Repulse": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "Versatile"
+   ]
+  },
+  "Repurpose": {
+   "o": [
+    "Lightweight",
+    "Purge"
+   ]
+  },
+  "Responsibility": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "Restore": {
+   "o": [
+    "ValueBoost",
+    "Focus"
+   ]
+  },
+  "RhythmOfBalance": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "RhythmOfSpirit": {
+   "o": [
+    "Quickened",
+    "Retain"
+   ]
+  },
+  "RhythmOfSteadiness": {
+   "o": [
+    "Impulse",
+    "Lightweight"
+   ]
+  },
+  "RicochetingHit": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "RighteousBlow": {
+   "o": [
+    "ValueBoost",
+    "Piercing"
+   ]
+  },
+  "RighteousFlame": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "ValueBoost",
+    "Potent"
+   ]
+  },
+  "Riposte": {
+   "n": [
+    "Limited",
+    "Retain"
+   ],
+   "o": [
+    "RemoveRetain",
+    "Intrinsic"
+   ]
+  },
+  "RisingSun": {
+   "o": [
+    "Impulse",
+    "Reach"
+   ]
+  },
+  "RitualKill": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "Purge",
+    "Retain"
+   ]
+  },
+  "Roar": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "RockBoulder": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "RockDuo": {
+   "o": [
+    "Retain",
+    "Surge1"
+   ]
+  },
+  "RockExplosion": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "RockHeave": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "RockProtector": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "Bravery"
+   ]
+  },
+  "RockShatter": {
+   "o": [
+    "ValueBoost",
+    "Accurate"
+   ]
+  },
+  "Rockfall": {
+   "o": [
+    "ValueBoost",
+    "Accurate"
+   ]
+  },
+  "RockyArmorUp": {
+   "o": [
+    "Impulse",
+    "RemoveExpend"
+   ]
+  },
+  "RockyCharge": {
+   "o": [
+    "Surge1",
+    "Tireless"
+   ]
+  },
+  "RockyCounter": {
+   "o": [
+    "Impulse",
+    "Spirited"
+   ]
+  },
+  "RockyFinisher": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "RockyGuard": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "RockyHaymaker": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "RockyHeadbutt": {
+   "o": [
+    "ValueBoost",
+    "Accurate"
+   ]
+  },
+  "RockyPulverize": {
+   "o": [
+    "ValueBoost",
+    "Accurate"
+   ]
+  },
+  "RockyPunch": {
+   "o": [
+    "ValueBoost",
+    "Reach"
+   ]
+  },
+  "RockyUppercut": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "RoteMastery": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Tactical"
+   ]
+  },
+  "Rumble": {
+   "o": [
+    "ValueBoost",
+    "Surge2"
+   ]
+  },
+  "Rupa": {
+   "o": [
+    "Lightweight",
+    "Retain"
+   ]
+  },
+  "Sacrificial": {
+   "o": [
+    "Purge",
+    "Potent"
+   ]
+  },
+  "Samjna": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveLimit"
+   ]
+  },
+  "SanctifiedBlood": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveExpend"
+   ]
+  },
+  "SanctifySelf": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "Sanctuary": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Surge1",
+    "Purge"
+   ]
+  },
+  "SanguineCage": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "SanguineShatter": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "RemoveRetain",
+    "Potent"
+   ]
+  },
+  "SanguineSpikes": {
+   "n": [
+    "Retain",
+    "ChannelledSpell"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "SavageRoar": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Dispel",
+    "Tireless"
+   ]
+  },
+  "ScaldingSand": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "Scare": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "ScatterHit": {
+   "o": [
+    "ValueBoost",
+    "Accurate"
+   ]
+  },
+  "ScentOfBlood": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "SearingWrath": {
+   "n": [
+    "ChannelledSpell",
+    "Potent"
+   ],
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "SeismicShatter": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "SeismicShift": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "ValueBoost",
+    "Tireless"
+   ]
+  },
+  "SeismicWave": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Doctrine",
+    "Intrinsic"
+   ]
+  },
+  "SentryTurret": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Surge2"
+   ]
+  },
+  "SentryWard": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Retain"
+   ]
+  },
+  "SerratedBond": {
+   "o": [
+    "ValueBoost",
+    "Focus"
+   ]
+  },
+  "ShadowAmbush": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Cautious",
+    "Intrinsic"
+   ]
+  },
+  "ShadowLeap": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "ShadowStep": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "ShapeEarth": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "RemoveExpend",
+    "Purge"
+   ]
+  },
+  "SharpenedBlade": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Cautious"
+   ]
+  },
+  "ShatterHit": {
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "ShatteringStrike": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "ShieldBash": {
+   "o": [
+    "ValueBoost",
+    "Potent"
+   ]
+  },
+  "ShieldBlock": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveLimit"
+   ]
+  },
+  "ShieldCharge": {
+   "o": [
+    "ValueBoost",
+    "Surge2"
+   ]
+  },
+  "ShieldGlare": {
+   "o": [
+    "Dispel",
+    "Potent"
+   ]
+  },
+  "Shift": {
+   "o": [
+    "Purge",
+    "Retain"
+   ]
+  },
+  "ShockMine": {
+   "o": [
+    "ValueBoost",
+    "Potent"
+   ]
+  },
+  "ShockingTouch": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Dispel",
+    "Nimble"
+   ]
+  },
+  "ShowOfForce": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "ShowOff": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Surge1"
+   ]
+  },
+  "ShrugOff": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "Surge1",
+    "Spirited"
+   ]
+  },
+  "ShudderingSteps": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "ShufflingHit": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "Sidestep": {
+   "o": [
+    "ValueBoost",
+    "Agile"
+   ]
+  },
+  "SiegeTurret": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Surge2"
+   ]
+  },
+  "SirenSong": {
+   "o": [
+    "ValueBoost",
+    "Inspiring"
+   ]
+  },
+  "Skiffle": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "RemoveRetain",
+    "Lightweight"
+   ]
+  },
+  "Slash": {
+   "o": [
+    "ValueBoost",
+    "Fury"
+   ]
+  },
+  "SleightOfHand": {
+   "o": [
+    "Lightweight",
+    "Purge"
+   ]
+  },
+  "SlowTempo": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Lightweight"
+   ]
+  },
+  "Smite": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "ValueBoost",
+    "LongRange"
+   ]
+  },
+  "SmokeAndMirrors": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Purge",
+    "RemoveExpend"
+   ]
+  },
+  "SmokeBomb": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "Snakebite": {
+   "n": [
+    "Potent",
+    "ChannelledSpell"
+   ],
+   "o": [
+    "Dispel",
+    "LongRange"
+   ]
+  },
+  "SolidDefense": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "Solidify": {
+   "o": [
+    "Surge1",
+    "IncreaseDraw"
+   ]
+  },
+  "Somersault": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "SongMashup": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "RemoveRetain",
+    "Lightweight"
+   ]
+  },
+  "SongstressGlamor": {
+   "o": [
+    "ValueBoost",
+    "RemoveExpend"
+   ]
+  },
+  "SonicWave": {
+   "n": [
+    "Stratagem",
+    "Potent"
+   ],
+   "o": [
+    "ValueBoost",
+    "Surge1"
+   ]
+  },
+  "SoulDrain": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "SpaceCreated": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "SpeedTotem": {
+   "o": [
+    "Spirited",
+    "Surge1"
+   ]
+  },
+  "SpellAndSword": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Purge"
+   ]
+  },
+  "SpellTotem": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "Spellblade": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Purge"
+   ]
+  },
+  "SpikedArmor": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "Cautious"
+   ]
+  },
+  "SpikedGround": {
+   "o": [
+    "Impulse",
+    "RemoveExpend"
+   ]
+  },
+  "SpilledBlood": {
+   "n": [
+    "Retain",
+    "Stratagem"
+   ],
+   "o": [
+    "Purge",
+    "RemoveExpend"
+   ]
+  },
+  "SpiritWalk": {
+   "o": [
+    "Purge",
+    "Lightweight"
+   ]
+  },
+  "SpiritWard": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "SpiritedQi": {
+   "o": [
+    "ValueBoost",
+    "Concentrated"
+   ]
+  },
+  "SpiritualPrecision": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "RemoveRetain",
+    "Doctrine"
+   ]
+  },
+  "SpiritualStrength": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "RemoveRetain",
+    "Doctrine"
+   ]
+  },
+  "Spotter": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "RemoveRetain",
+    "Doctrine"
+   ]
+  },
+  "Sprint": {
+   "o": [
+    "Spirited",
+    "Agile"
+   ]
+  },
+  "Stab": {
+   "o": [
+    "Intrinsic",
+    "Lightweight"
+   ]
+  },
+  "StainedGround": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Doctrine",
+    "Lightweight"
+   ]
+  },
+  "StandYourGround": {
+   "o": [
+    "ValueBoost",
+    "RemoveExpend"
+   ]
+  },
+  "StaticField": {
+   "o": [
+    "Focus",
+    "Nimble"
+   ]
+  },
+  "StealthAttack": {
+   "o": [
+    "ValueBoost",
+    "Agile"
+   ]
+  },
+  "SteelEdge": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "SteelHook": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "SteelPlates": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveLimit"
+   ]
+  },
+  "SteelTrap": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "StoneBullet": {
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "Stoneskin": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "StormPulse": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "Strafe": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "StraightPalm": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveLimit"
+   ]
+  },
+  "StrategicInstructions": {
+   "o": [
+    "Lightweight",
+    "Purge"
+   ]
+  },
+  "StrategicPlanning": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "StrengthCharge": {
+   "o": [
+    "Lightweight",
+    "Tactical"
+   ]
+  },
+  "StrengthFocus": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "StrengthTotem": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "Strike": {
+   "o": [
+    "ValueBoost",
+    "Tireless"
+   ]
+  },
+  "StrikeTeam": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Surge1",
+    "Purge"
+   ]
+  },
+  "SuddenSpeed": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "ValueBoost"
+   ]
+  },
+  "SummonSpiderling": {
+   "o": [
+    "RemoveExpend",
+    "Focus"
+   ]
+  },
+  "SummonSpiritBear": {
+   "o": [
+    "RemoveExpend",
+    "Tireless"
+   ]
+  },
+  "SummonSpiritHawk": {
+   "o": [
+    "RemoveExpend",
+    "Surge2"
+   ]
+  },
+  "SummonSpiritWolf": {
+   "o": [
+    "Impulse",
+    "RemoveExpend"
+   ]
+  },
+  "SupportRollers": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "Surge": {
+   "o": [
+    "Lightweight",
+    "Purge"
+   ]
+  },
+  "SurgingFist": {
+   "o": [
+    "ValueBoost",
+    "IncreaseHits"
+   ]
+  },
+  "SustainingStrike": {
+   "o": [
+    "ValueBoost",
+    "Tireless"
+   ]
+  },
+  "SwiftHit": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "SwiftKill": {
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "SwiftStrike": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveLimit"
+   ]
+  },
+  "Swipe": {
+   "o": [
+    "ValueBoost",
+    "Potent"
+   ]
+  },
+  "Synergy_CreateOpening": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Surge1"
+   ]
+  },
+  "Synergy_DelayAction": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "ValueBoost"
+   ]
+  },
+  "Synergy_Grit": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveExpend"
+   ]
+  },
+  "Synergy_Improvise": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Surge1",
+    "Purge"
+   ]
+  },
+  "Synergy_Interrupt": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Surge1"
+   ]
+  },
+  "Synergy_Persist": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Purge",
+    "RemoveExpend"
+   ]
+  },
+  "Synergy_PositionSwap": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "Synergy_ShareGuard": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Purge"
+   ]
+  },
+  "Synergy_Shift": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "Synergy_Surge": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Purge"
+   ]
+  },
+  "Tackle": {
+   "n": [
+    "Rage"
+   ],
+   "o": [
+    "ValueBoost",
+    "Retain"
+   ]
+  },
+  "TacticalOptions": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "IncreaseDraw"
+   ]
+  },
+  "TacticalRoll": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Surge1"
+   ]
+  },
+  "TakeShelter": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "TakeTheLead": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "RemoveRetain",
+    "Doctrine"
+   ]
+  },
+  "TalonGrip": {
+   "o": [
+    "ValueBoost",
+    "RemoveExpend"
+   ]
+  },
+  "TamingEquipment": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "Tangleroot": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Dispel",
+    "Nimble"
+   ]
+  },
+  "TargetPractice": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Doctrine",
+    "Intrinsic"
+   ]
+  },
+  "TargetPrey": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "RemoveExpend",
+    "Spirited"
+   ]
+  },
+  "TargetRecognition": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "TeamShield": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "TempestBolt": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "ValueBoost",
+    "Cull"
+   ]
+  },
+  "TemplesCalm": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveExpend"
+   ]
+  },
+  "TemplesGrace": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "RemoveExpend",
+    "Spirited"
+   ]
+  },
+  "TemplesIntervention": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "Surge1"
+   ]
+  },
+  "TemplesShelter": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "Tenacity": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "TentacleDrain": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "TheWorld": {
+   "o": [
+    "Nimble",
+    "Surge1"
+   ]
+  },
+  "Threaten": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Dispel",
+    "Tireless"
+   ]
+  },
+  "ThrillOfTheHunt": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "Throw": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Dispel",
+    "LongRange"
+   ]
+  },
+  "ThrowingDagger": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "ThunderBarrage": {
+   "o": [
+    "IncreaseHits",
+    "Potent"
+   ]
+  },
+  "ThunderHerald": {
+   "n": [
+    "Retain",
+    "Potent"
+   ],
+   "o": [
+    "Doctrine",
+    "Lightweight"
+   ]
+  },
+  "Thunderbolt": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "ValueBoost",
+    "Piercing"
+   ]
+  },
+  "Thunderclap": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Cautious"
+   ]
+  },
+  "Thunderwave": {
+   "n": [
+    "Potent",
+    "ChannelledSpell"
+   ],
+   "o": [
+    "Impulse",
+    "LongRange"
+   ]
+  },
+  "TimeOfNeed": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "Retain",
+    "Surge1"
+   ]
+  },
+  "TimeWarp": {
+   "o": [
+    "Impulse",
+    "Spirited"
+   ]
+  },
+  "TitaniumPlating": {
+   "o": [
+    "ValueBoost",
+    "RemoveExpend"
+   ]
+  },
+  "Tornado": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "Impulse",
+    "Spirited"
+   ]
+  },
+  "Toss": {
+   "o": [
+    "ValueBoost",
+    "Accurate"
+   ]
+  },
+  "ToxicExpulsion": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "TrainedWolf": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Tactical"
+   ]
+  },
+  "TranquilRepose": {
+   "o": [
+    "ValueBoost",
+    "Focus"
+   ]
+  },
+  "TransmuteEarth": {
+   "o": [
+    "Retain",
+    "Surge1"
+   ]
+  },
+  "Transport": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "Impulse",
+    "Nimble"
+   ]
+  },
+  "TrappingHook": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "Treestep": {
+   "o": [
+    "ValueBoost",
+    "Agile"
+   ]
+  },
+  "TremorPulse": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Spirited"
+   ]
+  },
+  "TricksOfTheTrade": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "RemoveRetain",
+    "Doctrine"
+   ]
+  },
+  "TripleCast": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Purge"
+   ]
+  },
+  "TripleShot": {
+   "n": [
+    "PrimedShot"
+   ],
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "TripleStrike": {
+   "o": [
+    "ValueBoost",
+    "Tireless"
+   ]
+  },
+  "Tripwire": {
+   "o": [
+    "Potent",
+    "Dispel"
+   ]
+  },
+  "TrueStrike": {
+   "o": [
+    "ValueBoost",
+    "Retain"
+   ]
+  },
+  "Tumble": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "IncreaseDraw"
+   ]
+  },
+  "TurretEngineering": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "RemoveLimit",
+    "Lightweight"
+   ]
+  },
+  "TwinChakram": {
+   "o": [
+    "ValueBoost",
+    "Potent"
+   ]
+  },
+  "TwinPalms": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveLimit"
+   ]
+  },
+  "UncannyReaction": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "ValueBoost",
+    "RemoveRetain"
+   ]
+  },
+  "Unearth": {
+   "o": [
+    "ValueBoost",
+    "Accurate"
+   ]
+  },
+  "Upheaval": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "Upshot": {
+   "n": [
+    "PrimedShot"
+   ],
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "Vendetta": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Tactical"
+   ]
+  },
+  "VenomousEdge": {
+   "o": [
+    "ValueBoost",
+    "IncreaseHits"
+   ]
+  },
+  "VerseOfAbating": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Dispel",
+    "Tireless"
+   ]
+  },
+  "VerseOfAlacrity": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "VerseOfBreeze": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "Retain",
+    "Surge1"
+   ]
+  },
+  "VerseOfCharming": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "VerseOfEnchantment": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "VerseOfEvocation": {
+   "o": [
+    "ValueBoost",
+    "Focus"
+   ]
+  },
+  "VerseOfGuile": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "VerseOfMotion": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "VerseOfPurity": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "VerseOfSpirit": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "VerseOfSwiftness": {
+   "o": [
+    "ValueBoost",
+    "Lightweight"
+   ]
+  },
+  "VerseOfVigor": {
+   "o": [
+    "Spirited",
+    "Lightweight"
+   ]
+  },
+  "VigilantApproach": {
+   "o": [
+    "ValueBoost",
+    "Agile"
+   ]
+  },
+  "VileInvocation": {
+   "o": [
+    "ValueBoost",
+    "IncreaseHits"
+   ]
+  },
+  "VinePull": {
+   "n": [
+    "Potent",
+    "ChannelledSpell"
+   ],
+   "o": [
+    "Dispel",
+    "LongRange"
+   ]
+  },
+  "ViolentEnergy": {
+   "o": [
+    "Purge",
+    "Potent"
+   ]
+  },
+  "Vitrify": {
+   "o": [
+    "Focus",
+    "Lightweight"
+   ]
+  },
+  "VoidBlast": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "VoidClock": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "Lightweight",
+    "Retain"
+   ]
+  },
+  "VoidFlame": {
+   "n": [
+    "Potent"
+   ],
+   "o": [
+    "Dispel",
+    "LongRange"
+   ]
+  },
+  "VoidNova": {
+   "n": [
+    "Rage"
+   ],
+   "o": [
+    "ValueBoost",
+    "EmpoweredSpell"
+   ]
+  },
+  "VoidOrb": {
+   "o": [
+    "ValueBoost",
+    "EmpoweredSpell"
+   ]
+  },
+  "VolcanicEnergy": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Doctrine",
+    "Intrinsic"
+   ]
+  },
+  "Volcano": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "VoodooCurse": {
+   "n": [
+    "Potent",
+    "Limited"
+   ],
+   "o": [
+    "RemoveExpend",
+    "Dispel"
+   ]
+  },
+  "VoodooDoll": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Doctrine",
+    "Intrinsic"
+   ]
+  },
+  "VorpalFists": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "WallOfFire": {
+   "o": [
+    "ValueBoost",
+    "RemoveExpend"
+   ]
+  },
+  "WallOfThorns": {
+   "n": [
+    "ChannelledSpell"
+   ],
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "WarBlessing": {
+   "n": [
+    "Stratagem"
+   ],
+   "o": [
+    "RemoveExpend"
+   ]
+  },
+  "WarningShout": {
+   "o": [
+    "Lightweight",
+    "StatusValueBoost"
+   ]
+  },
+  "WarriorOfDivinity": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "Lightweight",
+    "Retain"
+   ]
+  },
+  "WarriorsCache": {
+   "n": [
+    "Limited"
+   ],
+   "o": [
+    "Purge",
+    "Retain"
+   ]
+  },
+  "WeaponClash": {
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "WeaponThrow": {
+   "o": [
+    "ValueBoost",
+    "LongRange"
+   ]
+  },
+  "WeaponsCache": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "WeaponsOfFate": {
+   "o": [
+    "Spirited",
+    "Impulse"
+   ]
+  },
+  "WebPull": {
+   "o": [
+    "Purge",
+    "Surge1"
+   ]
+  },
+  "WeightedFist": {
+   "o": [
+    "ValueBoost",
+    "Piercing"
+   ]
+  },
+  "WideSwing": {
+   "o": [
+    "ValueBoost",
+    "Rage"
+   ]
+  },
+  "WideSwipe": {
+   "o": [
+    "ValueBoost",
+    "Tireless"
+   ]
+  },
+  "WildCunning": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "IncreaseHits",
+    "Doctrine"
+   ]
+  },
+  "WildHunt": {
+   "o": [
+    "RemoveExpend",
+    "Purge"
+   ]
+  },
+  "WindBlast": {
+   "o": [
+    "ValueBoost",
+    "Spirited"
+   ]
+  },
+  "WindGust": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Cautious"
+   ]
+  },
+  "WindPalm": {
+   "o": [
+    "ValueBoost",
+    "Fury"
+   ]
+  },
+  "WisdomOfTheLands": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Doctrine",
+    "Intrinsic"
+   ]
+  },
+  "WitheringBond": {
+   "o": [
+    "ValueBoost",
+    "Potent"
+   ]
+  },
+  "WolfPack": {
+   "n": [
+    "Retain"
+   ],
+   "o": [
+    "Lightweight",
+    "Surge1"
+   ]
+  },
+  "Wound": {
+   "o": [
+    "AilmentFocus",
+    "ReducedAilments"
+   ]
+  },
+  "Zazen": {
+   "n": [
+    "Retain",
+    "Limited"
+   ],
+   "o": [
+    "RemoveRetain",
+    "RemoveLimit"
+   ]
+  },
+  "Zeal": {
+   "o": [
+    "Lightweight",
+    "Retain"
+   ]
+  }
+ }
+}
