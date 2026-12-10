@@ -75,6 +75,14 @@ for (const st of script.steps || []) {
     else console.log("mouse target missing", st.mouse);
     await sleep(st.after ?? 300);
   }
+  if (st.drop) {   // {"drop": {"selector": "css", "paths": ["/abs/file-or-folder", ...]}}: real OS-style drag & drop via CDP
+    const r = await send("Runtime.evaluate", { expression: `(()=>{const e=document.querySelector(${JSON.stringify(st.drop.selector)}); const b=e.getBoundingClientRect(); return [b.x+b.width/2, b.y+b.height/2]})()`, returnByValue: true });
+    const [x, y] = r.result.result.value;
+    const data = { items: [], files: st.drop.paths, dragOperationsMask: 1 };
+    for (const type of ["dragEnter", "dragOver", "drop"]) await send("Input.dispatchDragEvent", { type, x, y, data });
+    console.log("dropped", st.drop.paths.length);
+    await sleep(st.after ?? 2500);
+  }
   if (st.shot) {
     const r = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: !!st.full });
     writeFileSync(st.shot, Buffer.from(r.result.data, "base64"));

@@ -7,9 +7,47 @@ import * as API from "../community-backend.js";
 
 const UI = { slots: null, parsed: {}, chosen: null, session: 0, picks: null, busy: false, ignored: [], bench: true };
 
+/** Big drop target: drop save files or the whole folder, or use the two buttons. */
+function dropZone(pickFiles, pickFolder) {
+  const zone = h("div", { class: "drop-zone", tabindex: "0", role: "button", "aria-label": "Drop your save files or folder here, or press Enter to select files",
+    onClick: e => { if (!e.target.closest("button")) pickFiles.click(); },
+    onKeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickFiles.click(); } },
+    onDragenter: e => { e.preventDefault(); zone.classList.add("over"); },
+    onDragover: e => { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; zone.classList.add("over"); },
+    onDragleave: e => { if (!zone.contains(e.relatedTarget)) zone.classList.remove("over"); },
+    onDrop: async e => { e.preventDefault(); zone.classList.remove("over"); load(await filesFromDrop(e.dataTransfer)); } },
+    h("div", { class: "dz-icon", "aria-hidden": "true" }, "📂"),
+    h("div", { class: "dz-title" }, "Drag your save files or the ", h("code", {}, "Default"), " folder here"),
+    h("div", { class: "muted small" }, "or"),
+    h("div", { class: "row dz-buttons" },
+      h("button", { class: "btn gold", onClick: () => pickFiles.click() }, "Select save files…"),
+      h("button", { class: "btn", onClick: () => pickFolder.click() }, "Select the whole folder…")),
+    h("div", { class: "muted small" }, "Files look like ", h("code", {}, "Profile0000.autosave"), ", ", h("code", {}, "Campaign0000.autosave"), ", ", h("code", {}, "Realm0000.autosave"), " — select all of them."));
+  return zone;
+}
+
+/** Files from a drag-and-drop: plain files, or every file inside dropped folders (any depth). */
+async function filesFromDrop(dt) {
+  const entries = [...(dt.items || [])].map(it => it.webkitGetAsEntry?.()).filter(Boolean);
+  if (!entries.length) return [...(dt.files || [])];
+  const out = [];
+  const walk = async (entry, depth = 0) => {
+    if (entry.isFile) { out.push(await new Promise((res, rej) => entry.file(res, rej))); return; }
+    if (!entry.isDirectory || depth > 4) return;
+    const reader = entry.createReader();
+    for (;;) {   // readEntries returns results in batches
+      const batch = await new Promise((res, rej) => reader.readEntries(res, rej));
+      if (!batch.length) break;
+      for (const e of batch) await walk(e, depth + 1);
+    }
+  };
+  for (const e of entries) await walk(e);
+  return out;
+}
+
 export function renderSaves() {
-  const pickFolder = h("input", { type: "file", webkitdirectory: true, multiple: true, hidden: true, onChange: e => load(e.target.files) });
-  const pickFiles = h("input", { type: "file", multiple: true, accept: ".autosave", hidden: true, onChange: e => load(e.target.files) });
+  const pickFolder = h("input", { type: "file", webkitdirectory: true, multiple: true, hidden: true, onChange: e => { const f = [...e.target.files]; e.target.value = ""; load(f); } });
+  const pickFiles = h("input", { type: "file", multiple: true, accept: ".autosave", hidden: true, onChange: e => { const f = [...e.target.files]; e.target.value = ""; load(f); } });
   const copyBtn = text => h("button", { class: "btn small copy-btn", title: "Copy this path", onClick: async e => {
     try { await navigator.clipboard.writeText(text); toast("Path copied — paste it into your file browser"); } catch { toast("Select the path and press Ctrl+C"); }
     e.currentTarget.blur();
@@ -29,11 +67,15 @@ export function renderSaves() {
         path("Steam Deck / Linux", "…/steamapps/compatdata/981430/pfx/drive_c/users/steamuser/AppData/LocalLow/MixedRealms/GordianQuest/Saves/Default"),
         path("Android", "Android/data/com.GordianGP/files/Saves/Default", "copy it to a PC over USB first")),
       h("p", { class: "muted small" }, "Files are named Profile000N, Campaign000N and Realm000N.autosave — N is the save slot (0–4). The Profile file adds acts cleared and % complete.")),
-    step(2, "Choose the folder (or the files of one slot)", loaded,
-      h("div", { class: "row" },
-        h("button", { class: "btn gold", onClick: () => pickFolder.click() }, "📁 Choose Saves folder"),
-        h("button", { class: "btn", onClick: () => pickFiles.click() }, "Choose files…"),
-        loaded ? h("button", { class: "btn", onClick: () => { Object.assign(UI, { slots: null, parsed: {}, chosen: null, picks: null }); commit(); } }, "Start over") : null),
+    step(2, "Add your save files", loaded,
+      dropZone(pickFiles, pickFolder),
+      h("details", { class: "pick-help" }, h("summary", {}, "Having trouble picking the files?"),
+        h("ul", { class: "small" },
+          h("li", {}, h("b", {}, "Select save files: "), "open the ", h("code", {}, "Default"), " folder, press ", h("kbd", {}, "Ctrl"), "+", h("kbd", {}, "A"), " to select all files, then click ", h("b", {}, "Open"), ". Tip: paste the path from step 1 into the file window's address bar."),
+          h("li", {}, h("b", {}, "Select the whole folder: "), "the window shows ", h("b", {}, "folders only"), " — your files are there, just hidden. Select (or open) the ", h("code", {}, "Default"), " folder and click the confirm button (", h("i", {}, "Upload / Select Folder"), ")."),
+          h("li", {}, "Your browser may say it will ", h("b", {}, "“upload”"), " the files. It doesn't — that is just the browser's wording. The files are only read on this page."),
+          h("li", {}, "Steam Deck / Linux: if the folder is hidden, press ", h("kbd", {}, "Ctrl"), "+", h("kbd", {}, "H"), " in the file window to show hidden folders, or drag the files from your file manager onto the box above."))),
+      loaded ? h("div", { class: "row" }, h("button", { class: "btn", onClick: () => { Object.assign(UI, { slots: null, parsed: {}, chosen: null, picks: null }); commit(); } }, "Start over")) : null,
       UI.ignored?.length ? h("p", { class: "muted small" }, `Ignored ${UI.ignored.length} other file(s).`) : null),
     step(3, "Pick your heroes and open them", false,
       loaded ? h("p", { class: "muted small" }, "Below: choose a save slot, then up to 3 heroes for the team.") : h("p", { class: "muted small" }, "Appears after step 2.")),
@@ -45,12 +87,14 @@ export function renderSaves() {
 }
 
 async function load(fileList) {
-  const files = [...fileList];
-  if (!files.length) return;
+  const files = [...(fileList || [])];
+  if (!files.length) return toast("No files received — try “Select save files…” and pick the .autosave files");
   const big = files.find(f => /\.autosave$/i.test(f.name) && f.size > MAX_FILE_BYTES);
   if (big) return toast(`${big.name} is too large to be a save file`);
   const { slots, ignored } = groupSlots(files);
-  if (!Object.keys(slots).length) return toast("No Profile/Campaign/Realm000N.autosave files found there");
+  if (!Object.keys(slots).length) return toast(files.length
+    ? `No save files found among ${files.length} file(s) — look for Profile0000 / Campaign0000.autosave in the Default folder`
+    : "That folder looks empty — pick the Default folder inside Saves, or select the .autosave files");
   UI.busy = true; UI.ignored = ignored; commit();
   UI.parsed = {};
   for (const [slot, f] of Object.entries(slots)) UI.parsed[slot] = await parseSlot(+slot, f);
@@ -187,4 +231,17 @@ function publishFromSave(p, s) {
             h("button", { class: "btn", onClick: () => { close2(); go("#/community"); } }, "Go to Community"))));
       } catch (e) { showErr("Publish failed: " + e.message); toast("Publish failed: " + e.message); console.error(e); }
     } }, "Publish"), h("button", { class: "btn", onClick: () => close() }, "Cancel"))));
+}
+
+// Dropping files anywhere on the import page loads them (instead of the browser opening the file); elsewhere, dropped files are ignored.
+let dropGuard = false;
+if (!dropGuard) {
+  dropGuard = true;
+  addEventListener("dragover", e => { if ([...(e.dataTransfer?.types || [])].includes("Files")) e.preventDefault(); });
+  addEventListener("drop", async e => {
+    if (![...(e.dataTransfer?.types || [])].includes("Files") || e.defaultPrevented) return;
+    e.preventDefault();
+    if (location.hash.startsWith("#/saves")) load(await filesFromDrop(e.dataTransfer));
+    else toast("To import a save, open “Import save” and drop the files there");
+  });
 }
