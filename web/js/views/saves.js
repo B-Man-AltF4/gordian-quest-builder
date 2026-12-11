@@ -4,6 +4,7 @@ import { h, img, openModal, toast } from "../dom.js";
 import { S, commit, go, validParty, sanitizeParty, packParty } from "../app.js";
 import { groupSlots, parseSlot, partyFromSession, progressTags, playedHeroes, MAX_FILE_BYTES } from "../saveimport.js";
 import * as API from "../community-backend.js";
+import { visibilityPicker, benchPicker } from "./publishopts.js";
 
 const UI = { slots: null, parsed: {}, chosen: null, session: 0, picks: null, busy: false, ignored: [], bench: true };
 
@@ -190,7 +191,9 @@ function openInBuilder(p, s) {
 function publishFromSave(p, s) {
   const party = sanitizeParty(partyFromSession(p, s, UI.picks, true));
   const tags = progressTags(p, s);
-  const benchBox = h("input", { type: "checkbox", checked: true });
+  const bench = (party.bench || []).filter(Boolean);
+  const benchSel = bench.length ? benchPicker(bench) : null;
+  const vis = visibilityPicker("public");
   const errBox = h("div", { class: "warnings", hidden: true });
   const showErr = m => { errBox.textContent = m; errBox.hidden = false; errBox.scrollIntoView({ block: "nearest" }); };
   let close;
@@ -201,34 +204,37 @@ function publishFromSave(p, s) {
   close = openModal("Publish from save", h("div", { class: "publish-form" }, errBox,
     progressChips(tags),
     h("label", {}, "Title"), title, h("label", {}, "Author"), author, h("label", {}, "Complexity"), cx, h("label", {}, "Description"), desc,
-    party.bench?.length ? h("label", { class: "check bench-opt" }, benchBox,
-      ` Also publish my other ${party.bench.length} heroes (bench) — handy if you run more than one team.`) : null,
+    benchSel ? benchSel.el : null,
+    h("label", {}, "Who can see it"), vis.el,
     h("p", { class: "muted small" }, "Tip: choose Open in builder first if you want to add a team plan, pilot notes or an improved version, then publish from the Community page. ",
       "Only the heroes' builds and the progress tags above are published — never the save file itself.",
-      " Only this browser can edit or delete it later; if you clear this browser's data, it stays up permanently.",
+      " Only this browser can edit, hide or delete it later; if you clear this browser's data, it stays as it is permanently.",
       API.shared ? "" : " Local mode: saved in this browser only until a shared database is configured."),
     h("div", { class: "row" }, h("button", { class: "btn gold", onClick: async () => {
       if (title.value.trim().length < 3) return showErr("The title needs at least 3 characters");
       try {
         const args = { title: title.value.trim(), author: author.value.trim(), description: desc.value.trim(),
-          tags: { ...tags, complexity: cx.value }, party: packParty(party), includeBench: benchBox.checked };
+          tags: { ...tags, complexity: cx.value }, party: packParty(party), includeBench: benchSel ? benchSel.value() : false, visibility: vis.value() };
         const id = await API.publishBuild(args);
         close();
         // offer to keep editing this exact build, linked to its post (Save then updates the post)
         const linked = JSON.parse(JSON.stringify(party));
-        if (!args.includeBench) delete linked.bench;
         linked.publishedId = id; linked.name = args.title;
-        linked.publishedMeta = { title: args.title, author: args.author, description: args.description, tags: args.tags, includeBench: args.includeBench };
+        linked.publishedMeta = { title: args.title, author: args.author, description: args.description, tags: args.tags,
+          includeBench: args.includeBench, visibility: args.visibility };
         let close2;
         close2 = openModal("Published!", h("div", {},
-          h("p", {}, "Your build is in the Community tab. Want to keep improving it? Open it in the builder — after any change, ",
+          h("p", {}, args.visibility === "public" ? "Your build is in the Community tab. " : args.visibility === "unlisted"
+            ? h("span", {}, "Your build is link-only: ", h("input", { class: "share-input", value: API.buildLink(id), readonly: true, onFocus: e => e.target.select() }), " ")
+            : "Your build is private — find it under My builds in Community. ",
+            "Want to keep improving it? Open it in the builder — after any change, ",
             h("b", {}, "Save & update post"), " updates this post (votes are kept)."),
           h("div", { class: "row" },
             h("button", { class: "btn gold", onClick: () => {
               close2(); S.party = sanitizeParty(linked); commit({ rerender: false }); go("#/party");
               toast("Editing your published build — Save updates the post");
             } }, "Open it in the builder"),
-            h("button", { class: "btn", onClick: () => { close2(); go("#/community"); } }, "Go to Community"))));
+            h("button", { class: "btn", onClick: () => { close2(); go(args.visibility === "public" ? "#/community" : `#/community?build=${id}`); } }, args.visibility === "public" ? "Go to Community" : "View the post"))));
       } catch (e) { showErr("Publish failed: " + e.message); toast("Publish failed: " + e.message); console.error(e); }
     } }, "Publish"), h("button", { class: "btn", onClick: () => close() }, "Cancel"))));
 }

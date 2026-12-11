@@ -78,14 +78,48 @@ export async function vote(buildId, value) {
   else await rest("votes?on_conflict=build_id,voter", { method: "POST", body: { build_id: buildId, value }, prefer: "resolution=merge-duplicates,return=minimal" });
 }
 
-/** Player-published builds -> [{id, title, author, description, heroes, data, created_at, mine}] */
+/** Who can see a published build. The database enforces it (row-level security), not just the website. */
+export const VISIBILITY = {
+  public: { icon: "🌍", label: "Public", hint: "Listed in Community for everyone" },
+  unlisted: { icon: "🔗", label: "Link only", hint: "Not listed — only people you give the link to can open it" },
+  private: { icon: "🔒", label: "Private", hint: "Only you (this browser) can see it" },
+};
+const cleanVis = v => (VISIBILITY[v] ? v : "public");
+
+/** Player-published builds -> [{id, title, author, description, heroes, data, created_at, visibility, mine}]:
+ *  everyone's public builds plus all of mine (link-only and private ones are only ever returned to their author). */
 export async function listPlayerBuilds() {
-  if (!shared) return read(LS.builds, []).map(b => ({ ...b, mine: true }));
+  if (!shared) return read(LS.builds, []).map(b => ({ ...b, visibility: cleanVis(b.visibility), mine: true }));
   await token();
   const me = myId();
-  const rows = await rest("builds?select=*&order=created_at.desc&limit=200");
-  return rows.map(r => ({ ...r, mine: r.author_id === me }));
+  const rows = await rest("builds?select=*&order=created_at.desc&limit=300");
+  return rows.map(r => ({ ...r, visibility: cleanVis(r.visibility), mine: r.author_id === me }));
 }
+
+/** One build by its link (public, link-only, or my own) -> build with {score, votes, comments}, or null. */
+export async function getBuild(id) {
+  if (!shared) { const b = read(LS.builds, []).find(x => x.id === id); return b ? { ...b, visibility: cleanVis(b.visibility), mine: true } : null; }
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+  await token();
+  const r = await rest("rpc/get_build", { method: "POST", body: { bid: id } });
+  return r ? { ...r, visibility: cleanVis(r.visibility), mine: r.author_id === myId() } : null;
+}
+
+/** Change who can see one of my builds. Votes, comments and the link stay. */
+export async function setVisibility(id, visibility) {
+  visibility = cleanVis(visibility);
+  if (!shared) {
+    const l = read(LS.builds, []); const b = l.find(x => x.id === id);
+    if (!b) throw new Error("build not found");
+    b.visibility = visibility; write(LS.builds, l); wrote(); return;
+  }
+  const r = await rest(`builds?id=eq.${encodeURIComponent(id)}`, { method: "PATCH", body: { visibility }, prefer: "return=representation" });
+  if (!r?.length) throw new Error("you can only change your own builds");
+  wrote();
+}
+
+/** Link that opens one published build. */
+export const buildLink = id => `${location.origin}${location.pathname}#/community?build=${id}`;
 
 const TAG_VALUES = {
   complexity: ["Beginner", "Intermediate", "Advanced"],
@@ -112,17 +146,23 @@ function cleanProgress(p) {
 
 export const MAX_BUILD_JSON = 140000;   // characters of JSON; the database refuses builds whose jsonb is 150 KB or more
 
-/** includeBench: also publish the player's other heroes (their bench), e.g. a second team. */
+/** includeBench: true = the whole bench, false = none, or an array of the bench hero ids to publish (the rest stay private). */
 const checkBuildText = (title, author, description, data) =>
   assertClean([title, author, description, data.teamNote, ...[...(data.heroes || []), ...(data.bench || [])].map(h => h?.notes)].filter(Boolean).join(" \n "), { what: "title, name or notes" });
 
-export async function publishBuild({ title, author, description, party, tags, includeBench = false }) {
+function pickBench(data, includeBench) {
+  if (Array.isArray(includeBench)) data.bench = (data.bench || []).filter(x => x && includeBench.includes(x.id));
+  else if (!includeBench) delete data.bench;
+  if (!data.bench?.length) delete data.bench;
+}
+
+export async function publishBuild({ title, author, description, party, tags, includeBench = false, visibility = "public" }) {
   const data = { ...party }; delete data.uid; delete data.saved;
   checkBuildText(title, author, description, data);
-  if (!includeBench || !data.bench?.length) delete data.bench;
-  if (JSON.stringify(data).length > MAX_BUILD_JSON) throw new Error("this build is too large to publish — try without the bench");
+  pickBench(data, includeBench);
+  if (JSON.stringify(data).length > MAX_BUILD_JSON) throw new Error("this build is too large to publish — try with fewer bench heroes");
   const ids = [...data.heroes, ...(data.bench || [])].filter(Boolean).map(h => h.id);
-  const row = { title, author: author || "Anonymous", description: description || "", heroes: ids, data, tags: cleanTags(tags) };
+  const row = { title, author: author || "Anonymous", description: description || "", heroes: ids, data, tags: cleanTags(tags), visibility: cleanVis(visibility) };
   if (!shared) {
     const l = read(LS.builds, []);
     if (l.length >= 25) throw new Error("build limit reached: 25 builds per player (delete one first)");
@@ -136,13 +176,14 @@ export async function publishBuild({ title, author, description, party, tags, in
 }
 
 /** Update one of my own published builds (title, description, tags, party). Votes are kept. */
-export async function updateBuild(id, { title, author, description, party, tags, includeBench = false }) {
+export async function updateBuild(id, { title, author, description, party, tags, includeBench = false, visibility }) {
   const data = { ...party }; delete data.uid; delete data.saved; delete data.publishedId;
   checkBuildText(title, author, description, data);
-  if (!includeBench || !data.bench?.length) delete data.bench;
-  if (JSON.stringify(data).length > MAX_BUILD_JSON) throw new Error("this build is too large to publish — try without the bench");
+  pickBench(data, includeBench);
+  if (JSON.stringify(data).length > MAX_BUILD_JSON) throw new Error("this build is too large to publish — try with fewer bench heroes");
   const ids = [...data.heroes, ...(data.bench || [])].filter(Boolean).map(h => h.id);
-  const patch = { title, author: author || "Anonymous", description: description || "", heroes: ids, data, tags: cleanTags(tags) };
+  const patch = { title, author: author || "Anonymous", description: description || "", heroes: ids, data, tags: cleanTags(tags),
+    ...(visibility ? { visibility: cleanVis(visibility) } : {}) };
   if (!shared) {
     const l = read(LS.builds, []);
     const i = l.findIndex(b => b.id === id);
@@ -190,7 +231,8 @@ export async function listComments(buildId) {
   if (!shared) return (read(LS.comments, {})[buildId] || []).map(c => ({ ...c, mine: true }));
   await token();
   const me = myId();
-  const rows = await rest(`comments?select=id,build_id,author,body,created_at,author_id,hidden&build_id=eq.${encodeURIComponent(buildId)}&order=created_at.asc&limit=300`);
+  // through get_build's sibling so comments on link-only builds can be read by people who have the link
+  const rows = await rest("rpc/build_comments", { method: "POST", body: { bid: buildId } });
   return rows.map(r => ({ ...r, mine: r.author_id === me }));
 }
 export async function addComment(buildId, author, body) {

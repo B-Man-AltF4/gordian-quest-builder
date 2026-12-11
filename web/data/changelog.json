@@ -1,33 +1,44 @@
 [
-  {
-    "date": "2026-12-10",
-    "title": "Easier save import",
-    "items": [
-      "Drag your save files or the whole Default folder straight onto the Import save page.",
-      "“Select save files…” is now the main button — the file window shows your .autosave files directly.",
-      "New help section for when the file window looks empty (folder windows hide files on every system).",
-      "Talents without their own icon now show the generic talent icon instead of a broken image."
-    ]
-  },
-  {
-    "date": "2026-12-10",
-    "title": "Shared community is live",
-    "items": [
-      "Published builds, votes and comments are now shared with every player.",
-      "No account needed — your browser gets an anonymous ID so only you can edit or delete what you published.",
-      "Report button on builds and comments; anything reported by three different players is hidden."
-    ]
-  },
-  {
-    "date": "2026-12-10",
-    "title": "First public release",
-    "items": [
-      "Import your game save (PC, Steam Deck, Android) — read in your browser, never uploaded.",
-      "Skill grid that unlocks like in the game, talents, gear with affixes, sockets and runes.",
-      "Deck with main deck / sideboard, card ranks, masteries with the game's two upgrade choices, synergy cards.",
-      "Numbers checked against real save files: HP, AP, SP, hand size and minimum deck size match the game.",
-      "Best-item finder, opening-hand draw odds, compare two builds, keyword tooltips and an encyclopedia.",
-      "Community: publish your party with notes, vote, comment, copy builds with credit, share as a link or image."
-    ]
-  }
+ {
+  "date": "2026-12-10",
+  "title": "Private and link-only builds",
+  "items": [
+   "When you publish, choose who can see it: 🌍 Public (listed in Community), 🔗 Link only (not listed — only people you send the link to), or 🔒 Private (only you).",
+   "Pick which of your other heroes (bench) to include, one by one — the rest stay private.",
+   "New “My builds” view in Community shows everything you published, and lets you switch a build between public, link only and private at any time without losing its votes or comments.",
+   "Every build now has a 🔗 Link button that opens just that build.",
+   "Privacy is enforced by the database itself, not only hidden on the page."
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "title": "Easier save import",
+  "items": [
+   "Drag your save files or the whole Default folder straight onto the Import save page.",
+   "“Select save files…” is now the main button — the file window shows your .autosave files directly.",
+   "New help section for when the file window looks empty (folder windows hide files on every system).",
+   "Talents without their own icon now show the generic talent icon instead of a broken image."
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "title": "Shared community is live",
+  "items": [
+   "Published builds, votes and comments are now shared with every player.",
+   "No account needed — your browser gets an anonymous ID so only you can edit or delete what you published.",
+   "Report button on builds and comments; anything reported by three different players is hidden."
+  ]
+ },
+ {
+  "date": "2026-12-10",
+  "title": "First public release",
+  "items": [
+   "Import your game save (PC, Steam Deck, Android) — read in your browser, never uploaded.",
+   "Skill grid that unlocks like in the game, talents, gear with affixes, sockets and runes.",
+   "Deck with main deck / sideboard, card ranks, masteries with the game's two upgrade choices, synergy cards.",
+   "Numbers checked against real save files: HP, AP, SP, hand size and minimum deck size match the game.",
+   "Best-item finder, opening-hand draw odds, compare two builds, keyword tooltips and an encyclopedia.",
+   "Community: publish your party with notes, vote, comment, copy builds with credit, share as a link or image."
+  ]
+ }
 ]

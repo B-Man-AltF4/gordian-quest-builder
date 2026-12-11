@@ -8,7 +8,9 @@ import { store } from "../model.js";
 import * as API from "../community-backend.js";
 
 const UI = { a: "current", b: "", community: null, loading: false };
-export function compareWith(key) { UI.a = "current"; UI.b = key; }
+/** build: the community build itself, for one that is not in the public list (link-only) */
+export function compareWith(key, build = null) { UI.a = "current"; UI.b = key; if (build) UI.extra = build; }
+const communityBuilds = () => { const l = UI.community || []; return UI.extra && !l.some(x => x.id === UI.extra.id) ? [...l, UI.extra] : l; };
 
 const ROWS = [
   ["Strength", s => s.str], ["Dexterity", s => s.dex], ["Intelligence", s => s.int], ["HP", s => s.hp], ["AP", s => s.ap],
@@ -22,14 +24,14 @@ const SLOT_NAME = { Headgear: "Head", BodyArmor: "Body", Gloves: "Gloves", Boots
 function sources() {
   const out = [["current", `Current party — ${S.party.name}`]];
   store.list().forEach(p => out.push([`saved:${p.uid}`, `Saved — ${p.name}`]));
-  (UI.community || []).forEach(b => out.push([`community:${b.id}`, `Community — ${b.title}${b.author ? ` (${b.author})` : ""}`]));
+  communityBuilds().forEach(b => out.push([`community:${b.id}`, `Community — ${b.title}${b.author ? ` (${b.author})` : ""}`]));
   return out;
 }
 function partyFor(key) {
   if (!key) return null;
   if (key === "current") return S.party;
   if (key.startsWith("saved:")) return store.list().find(p => p.uid === key.slice(6)) || null;
-  if (key.startsWith("community:")) { const b = (UI.community || []).find(x => x.id === key.slice(10)); return b ? { name: b.title, ...b.data } : null; }
+  if (key.startsWith("community:")) { const b = communityBuilds().find(x => x.id === key.slice(10)); return b ? { name: b.title, ...b.data } : null; }
   return null;
 }
 

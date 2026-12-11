@@ -11,9 +11,10 @@ import { compareWith } from "./compare.js";
 import { diffView } from "./notes.js";
 import { richNote } from "./notesfmt.js";
 import { improvedCount } from "../compare.js";
+import { visibilityPicker, benchPicker } from "./publishopts.js";
 
 const UI = { tab: "teams", hero: "all", sort: "top", complexity: "all", mode: "all", votes: null, player: null, loading: false, error: null,
-  q: "", progress: "all", diff: "all", minDone: 0, counts: {}, openComments: {} };
+  q: "", progress: "all", diff: "all", minDone: 0, counts: {}, openComments: {}, mineOnly: false, single: null };
 
 const COMPLEXITY_CLASS = { Beginner: "easy", Intermediate: "mid", Advanced: "hard" };
 function tagChips(tags) {
@@ -91,7 +92,42 @@ async function refresh(force) {
   commit({ rerender: true });
 }
 
+/** #/community?build=<id>: one build opened from its link (works for link-only builds too). */
+function renderSingle(id) {
+  if (UI.single?.id !== id) {
+    UI.single = { id, loading: true };
+    (async () => {
+      try {
+        if (!UI.votes) await refresh();
+        const b = await API.getBuild(id);
+        if (b && !b.mine) {   // vote totals of link-only builds are not in the public list; take them from the build itself
+          UI.votes[id] = { score: b.score || 0, votes: b.votes || 0, mine: UI.votes[id]?.mine || 0 };
+          UI.counts[id] = b.comments || 0;
+        }
+        UI.single = { id, build: b };
+      } catch (e) { UI.single = { id, error: e.message }; }
+      commit({ rerender: true });
+    })();
+  }
+  const u = UI.single;
+  const b = u.build && (UI.player || []).find(x => x.id === id && x.mine) || u.build;   // my own: the freshest copy
+  return h("section", { class: "community" },
+    h("div", { class: "frame comm-head single-head" },
+      h("button", { class: "btn", onClick: () => go("#/community") }, "← All community builds"),
+      b && b.visibility !== "public" ? h("p", { class: "muted small" }, b.visibility === "private"
+        ? "🔒 Private build — only you can see it."
+        : "🔗 Link-only build — it is not listed in Community; only people with this link can open it.") : null),
+    h("div", { class: "comm-list single" },
+      u.loading ? h("p", { class: "muted pad" }, "Loading…")
+        : u.error ? h("div", { class: "warnings" }, `Could not load this build: ${u.error}`)
+          : b ? playerCard(b)
+            : h("p", { class: "muted pad" }, "This build was not found. It may have been deleted, made private by its author, or hidden after reports.")));
+}
+
 export function renderCommunity() {
+  const single = location.hash.match(/[?&]build=([\w-]+)/);
+  if (single) return renderSingle(single[1]);
+  UI.single = null;
   if (!UI.votes) refresh();
   else if (API.lastWrite > (UI.loadedAt || 0)) refresh(true);   // a build was published/updated/deleted since the list loaded
   const C = D.community;
@@ -138,7 +174,9 @@ export function renderCommunity() {
     if (UI.sort === "top") bs = [...bs].sort((a, b) => score(b.id) - score(a.id));
     list = bs.length ? bs.map(b => buildCard(b)) : [h("p", { class: "muted pad" }, "No builds match these filters.")];
   } else {
-    let ps = (UI.player || []).filter(p => !API.reportedByMe("build", p.id) && (UI.hero === "all" || (p.heroes || []).includes(UI.hero)) && matchTags(p.tags) && matchPlayer(p));
+    const mineN = (UI.player || []).filter(p => p.mine).length;
+    let ps = (UI.player || []).filter(p => (UI.mineOnly ? p.mine : p.visibility === "public") && !API.reportedByMe("build", p.id)
+      && (UI.hero === "all" || (p.heroes || []).includes(UI.hero)) && matchTags(p.tags) && matchPlayer(p));
     const done = p => p.tags?.progress?.completion ?? -1;
     const SORT = { top: (a, b) => score(b.id) - score(a.id), new: (a, b) => String(b.created_at).localeCompare(String(a.created_at)),
       done: (a, b) => done(b) - done(a), talk: (a, b) => (UI.counts?.[b.id] || 0) - (UI.counts?.[a.id] || 0) };
@@ -146,8 +184,14 @@ export function renderCommunity() {
     list = [h("div", { class: "publish-row" },
       h("button", { class: "btn gold", onClick: () => go("#/saves") }, "Import my game save"),
       h("button", { class: "btn", onClick: publishDialog }, "Publish my current party"),
-      h("span", { class: "muted" }, "Builds from real saves carry their full skill grids, gear and decks, plus how far that player got.")),
-    ...(ps.length ? ps.map(playerCard) : [h("p", { class: "muted pad" }, UI.player ? "No builds yet — import your save and be the first!" : "Loading…")])];
+      h("div", { class: "seg", role: "group", "aria-label": "Whose builds" },
+        h("button", { class: UI.mineOnly ? "" : "active", onClick: () => { UI.mineOnly = false; commit(); } }, "Everyone"),
+        h("button", { class: UI.mineOnly ? "active" : "", title: "Everything you published from this browser, including link-only and private builds",
+          onClick: () => { UI.mineOnly = true; commit(); } }, `My builds${UI.player ? ` (${mineN})` : ""}`)),
+      h("span", { class: "muted" }, UI.mineOnly ? "🌍 public, 🔗 link-only and 🔒 private — change who can see each one below."
+        : "Builds from real saves carry their full skill grids, gear and decks, plus how far that player got.")),
+    ...(ps.length ? ps.map(playerCard) : [h("p", { class: "muted pad" }, !UI.player ? "Loading…"
+      : UI.mineOnly ? "You haven't published anything from this browser yet." : "No builds yet — import your save and be the first!")])];
   }
   return h("section", { class: "community" },
     h("div", { class: "frame comm-head" }, h("h2", {}, "Community builds"),
@@ -227,7 +271,9 @@ function teamCard(t) {
 function playerCard(p) {
   const party = p.data || {};
   return h("article", { class: "bcard panel" },
-    h("div", { class: "bc-top" }, voteBox(p.id), h("div", { class: "bc-title" }, h("h3", {}, p.title),
+    h("div", { class: "bc-top" }, voteBox(p.id), h("div", { class: "bc-title" }, h("h3", {}, p.title,
+      p.mine && p.visibility !== "public" ? h("span", { class: "vis-badge " + p.visibility, title: API.VISIBILITY[p.visibility].hint },
+        `${API.VISIBILITY[p.visibility].icon} ${API.VISIBILITY[p.visibility].label}`) : null),
       h("div", { class: "team-portraits" }, (party.heroes || []).filter(Boolean).map(x => heroHead(x.id, x.spec, `Lv ${x.level}`))),
       party.bench?.length ? h("div", { class: "bench-strip" }, h("span", { class: "muted small" }, `+ ${party.bench.length} more heroes:`),
         party.bench.map(x => h("span", { class: "bench-mini", title: `${D.heroes[x.id]?.name} · ${specName(x.id, x.spec)} · Lv ${x.level}` }, img(art.hero(x.id), "", "")))) : null)),
@@ -244,13 +290,38 @@ function playerCard(p) {
       h("button", { class: "btn gold", onClick: () => loadParty(p.title, JSON.parse(JSON.stringify(party))) }, party.bench?.length ? "Open team + other heroes" : "Open in builder"),
       p.mine ? h("button", { class: "btn", title: "Open it in the builder; then Save & update post", onClick: () => loadParty(p.title, JSON.parse(JSON.stringify(party)), p) }, "Edit")
         : h("button", { class: "btn", title: "Start your own version of this build; the original is credited when you publish", onClick: () => loadParty(`${p.title} (my version)`, JSON.parse(JSON.stringify(party)), null, { id: p.id, title: p.title, author: p.author || "Anonymous" }) }, "Copy to my builds"),
-      h("button", { class: "btn", title: "Compare this build with your current party", onClick: () => { compareWith(`community:${p.id}`); go("#/compare"); } }, "⇄ Compare"),
+      h("button", { class: "btn", title: "Compare this build with your current party", onClick: () => { compareWith(`community:${p.id}`, p); go("#/compare"); } }, "⇄ Compare"),
+      p.visibility !== "private" ? h("button", { class: "btn", title: "Copy a link to this post (it stays up to date when the author edits it)", onClick: () => copyLink(API.buildLink(p.id)) }, "🔗 Link") : null,
       h("button", { class: "btn" + (UI.openComments[p.id] ? " active" : ""), "aria-expanded": UI.openComments[p.id] ? "true" : "false",
         onClick: () => { UI.openComments[p.id] = !UI.openComments[p.id]; commit(); } }, `💬 ${UI.counts?.[p.id] || 0}`),
       p.mine ? h("button", { class: "btn danger", onClick: () => confirmDelete(p) }, "Delete")
         : h("button", { class: "btn report-btn", title: "Report this build (spam, offensive, broken…)", onClick: () => reportDialog("build", p.id, p.title) }, "⚑ Report")),
     UI.openComments[p.id] ? commentsSection(p) : null,
-    p.mine ? h("div", { class: "muted small mine-note" }, "Published from this browser — only this browser can edit or delete it.") : null);
+    p.mine ? h("div", { class: "mine-note" }, visibilitySwitch(p),
+      h("span", { class: "muted small" }, "Published from this browser — only this browser can edit or delete it.")) : null);
+}
+
+/** On my own builds: switch Public / Link only / Private right on the card (votes, comments and link are kept). */
+function visibilitySwitch(p) {
+  return h("div", { class: "seg vis-seg", role: "group", "aria-label": "Who can see it" }, Object.entries(API.VISIBILITY).map(([k, v]) =>
+    h("button", { class: p.visibility === k ? "active" : "", title: v.hint, "aria-pressed": p.visibility === k ? "true" : "false",
+      onClick: async () => {
+        if (p.visibility === k) return;
+        try {
+          await API.setVisibility(p.id, k);
+          p.visibility = k;
+          if (S.party.publishedId === p.id && S.party.publishedMeta) S.party.publishedMeta.visibility = k;
+          toast(`${v.icon} ${v.label}: ${v.hint.replace(/^./, c => c.toLowerCase())}`);
+          commit();
+        } catch (e) { toast("Could not change it: " + e.message); }
+      } }, `${v.icon} ${v.label}`)));
+}
+
+function copyLink(url, done = "Link copied") {
+  const fallback = () => openModal("Link to this build", h("div", { class: "share" },
+    h("input", { class: "share-input", value: url, readonly: true, onFocus: e => e.target.select() })));
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(() => toast(done), fallback);
+  else fallback();
 }
 
 /** Report a build or comment: pick a reason; 3 reports from different people hide it for everyone. */
@@ -334,7 +405,8 @@ function loadParty(name, data, mine = null, basedOn = null) {
   const apply = () => {
     const p = newParty(name);
     if (basedOn) p.basedOn = basedOn; else if (data.basedOn) p.basedOn = data.basedOn;
-    if (mine) { p.publishedId = mine.id; p.publishedMeta = { title: mine.title, author: mine.author, description: mine.description, tags: mine.tags, includeBench: !!data.bench?.length }; }
+    if (mine) { p.publishedId = mine.id; p.publishedMeta = { title: mine.title, author: mine.author, description: mine.description, tags: mine.tags,
+      includeBench: (data.bench || []).map(x => x.id), visibility: mine.visibility || "public" }; }
     if (data.teamNote) p.teamNote = data.teamNote;
     (data.heroes || []).slice(0, 3).forEach((x, i) => (p.heroes[i] = x));
     if (Array.isArray(data.bench) && data.bench.length) p.bench = data.bench;
@@ -377,8 +449,9 @@ function publishDialog() {
   const base = meta.tags || fromSave || {};
   const tags = { complexity: base.complexity || "Intermediate", modes: [...(base.modes || [])], difficulty: [...(base.difficulty || [])],
     ...(base.progress || fromSave?.progress ? { progress: base.progress || fromSave.progress } : {}) };
-  const bench = S.party.bench || [];
-  const benchBox = h("input", { type: "checkbox", checked: true });
+  const bench = (S.party.bench || []).filter(Boolean);
+  const benchSel = bench.length ? benchPicker(bench, editing ? meta.includeBench ?? true : true) : null;
+  const vis = visibilityPicker(editing ? meta.visibility || "public" : "public");
   const errBox = h("div", { class: "warnings", hidden: true });
   const showErr = m => { errBox.textContent = m; errBox.hidden = false; errBox.scrollIntoView({ block: "nearest" }); };
   const cxSel = h("select", { onChange: e => (tags.complexity = e.target.value) }, TV.complexity.map(c => h("option", { value: c, selected: c === tags.complexity }, c)));
@@ -394,14 +467,17 @@ function publishDialog() {
     if (title.value.trim().length < 3) return showErr("The title needs at least 3 characters");
     if (!tags.modes.length) return showErr("Pick at least one game mode");
     const args = { title: title.value.trim(), author: author.value.trim(), description: desc.value.trim(), tags,
-      party: packParty(S.party), includeBench: bench.length > 0 && benchBox.checked };
+      party: packParty(S.party), includeBench: benchSel ? benchSel.value() : false, visibility: vis.value() };
     try {
       S.party.name = args.title;   // the post title and the party name are kept the same
       if (asUpdate) await API.updateBuild(editing, args);
       else { const id = await API.publishBuild(args); S.party.publishedId = id; }
-      S.party.publishedMeta = { title: args.title, author: args.author, description: args.description, tags: JSON.parse(JSON.stringify(tags)), includeBench: args.includeBench };
+      S.party.publishedMeta = { title: args.title, author: args.author, description: args.description, tags: JSON.parse(JSON.stringify(tags)),
+        includeBench: args.includeBench, visibility: args.visibility };
       commit({ rerender: false });
-      close(); toast(asUpdate ? "Build updated" : "Published"); UI.votes = null; refresh(true);
+      const V = API.VISIBILITY[args.visibility];
+      close(); toast(`${asUpdate ? "Build updated" : "Published"} — ${V.icon} ${V.label}`); UI.votes = null; refresh(true);
+      if (args.visibility === "unlisted" && !asUpdate) copyLink(API.buildLink(S.party.publishedId), "Published as 🔗 link only — the link is copied, paste it to your friends");
     } catch (e) { showErr((asUpdate ? "Update" : "Publish") + " failed: " + e.message); toast((asUpdate ? "Update" : "Publish") + " failed: " + e.message); console.error(e); }
   };
   close = openModal(editing ? "Update your published build" : "Publish party", h("div", { class: "publish-form" }, errBox,
@@ -412,10 +488,10 @@ function publishDialog() {
     h("label", {}, "Short description"), desc,
     h("label", {}, "Also included"), included,
     fromSave ? h("div", { class: "from-save" }, h("span", { class: "muted small" }, "Progress from your game save: "), progressChips(fromSave)) : null,
-    bench.length ? h("label", { class: "check bench-opt" }, benchBox,
-      ` Also publish my other ${bench.length} heroes (bench) — e.g. your second team. Others can open them and swap them in.`) : null,
-    h("p", { class: "muted small" }, API.shared ? "Published builds are visible to everyone." : "Local mode: this is only saved in your browser until a shared database is configured.",
-      " Only this browser can edit or delete the build later — if you clear this browser's data, the build stays up permanently."),
+    benchSel ? benchSel.el : null,
+    h("label", {}, "Who can see it"), vis.el,
+    h("p", { class: "muted small" }, API.shared ? "You can change this any time from My builds in Community." : "Local mode: this is only saved in your browser until a shared database is configured.",
+      " Only this browser can edit, hide or delete the build later — if you clear this browser's data, it stays as it is permanently."),
     h("div", { class: "row" },
       editing ? h("button", { class: "btn gold", onClick: () => submit(true) }, "Update") : null,
       h("button", { class: "btn" + (editing ? "" : " gold"), onClick: () => submit(false) }, editing ? "Publish as new" : "Publish"),

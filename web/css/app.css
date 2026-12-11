@@ -1084,3 +1084,26 @@ kbd { font: 12px var(--sans); padding: 1px 5px; border: 1px solid #4a453e; borde
 .change li { margin: 4px 0; }
 .whats-new { position: relative; }
 .new-dot { display: inline-block; width: 8px; height: 8px; margin-left: 5px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 6px var(--gold); vertical-align: 2px; }
+
+/* who can see a published build */
+.vis-picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px; }
+.vis-opt { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border: 2px solid #48433d; border-radius: 3px; background: #1a1b1e; cursor: pointer; }
+.vis-opt:has(input:checked) { border-color: var(--gold); background: #24231f; }
+.vis-opt input { margin-top: 3px; accent-color: var(--gold); }
+.vis-opt > span:last-child { display: flex; flex-direction: column; gap: 2px; }
+.vis-icon { font-size: 18px; line-height: 1.2; }
+.vis-badge { display: inline-block; margin-left: 8px; padding: 1px 7px; border: 1px solid #48433d; border-radius: 3px; font: 12px var(--sans); color: var(--muted); vertical-align: middle; }
+.vis-badge.private { border-color: #6b5a3a; color: #d9c08a; }
+.mine-note { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.vis-seg button { padding: 3px 10px; font-size: 13px; }
+.bench-picker { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 4px; }
+.bench-picker .row { gap: 10px; align-items: baseline; }
+.bench-pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; }
+.bench-pick { display: flex; gap: 6px; align-items: center; padding: 3px 6px; border: 1px solid #36332f; border-radius: 3px; cursor: pointer; font-size: 14px; }
+.bench-pick:has(input:checked) { border-color: #6b5a3a; }
+.bench-pick img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+.bench-pick input { accent-color: var(--gold); }
+.comm-list.single { grid-template-columns: minmax(0, 960px); }
+.single-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.single-head p { margin: 0; }
+.comm-head.single-head { flex-direction: row; justify-content: flex-start; text-align: left; }

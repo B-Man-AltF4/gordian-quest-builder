@@ -26,6 +26,7 @@ python3 tools/stamp_version.py  # after changing web/: open pages then show "a n
 What the database enforces (see the comments in `schema.sql`):
 - 25 builds per player, 20 s between publishes, 150 KB per build, 40,000 builds / 400 MB total;
 - only the browser that published a build can edit or delete it;
+- builds are public, link-only (`unlisted`: opened by id through `get_build`, never listed) or private (author only) — see `visibility`;
 - word filter on titles, names, notes and comments; no links in comments; comment rate limit;
 - **3 reports from different people hide a build or comment** (the author still sees it). To restore one: Table editor → `builds` (or `comments`) → set `hidden` to false. Reports are in the `reports` table.
 
@@ -37,7 +38,7 @@ Create a free site at https://www.goatcounter.com, then set `goatcounter: "<your
 python3 tools/validate_saves.py <folder with Profile/Campaign/Realm .autosave files> [...]   # builder vs the game's own numbers
 ```
 Database (needs podman or docker): start Postgres 16 + PostgREST, apply `tools/dbtest/shim.sql` and `web/supabase/schema.sql`,
-then `psql < tools/dbtest/scenarios.sql`. `tools/dbtest/mock_supabase.py` + `GQB_CONFIG='{"supabaseUrl":"http://127.0.0.1:8766","supabaseAnonKey":"x"}' python3 tools/serve.py 8767`
+then `psql < tools/dbtest/scenarios.sql` and `psql < tools/dbtest/privacy.sql` (public / link-only / private). `tools/dbtest/mock_supabase.py` + `GQB_CONFIG='{"supabaseUrl":"http://127.0.0.1:8766","supabaseAnonKey":"x"}' python3 tools/serve.py 8767`
 runs the real website against that database (publish, vote, comment, report as several anonymous users).
 
 ## 6. Regenerating game data

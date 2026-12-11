@@ -13,11 +13,12 @@ share and discuss builds with other players.
   and card mastery choices are computed by the game's own code. See [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) for what is not calculated.
 - **Improve a build:** edit it and see the differences against the build as played; pilot notes per hero and a team plan.
 - **Best item finder**, opening-hand **draw odds**, **compare** two builds, keyword tooltips, an **encyclopedia** of every card, item, talent and rune.
-- **Community:** publish your party (optionally your whole roster), vote, comment, copy a build with credit, report abuse; share links, codes and images.
+- **Community:** publish your party (and any of your other heroes) as public, link-only or private; vote, comment, copy a build with credit, report abuse; share links, codes and images.
 
 ## Privacy
 Save files are read locally by your browser. Parties are stored in your browser unless you publish them. Publishing uses an anonymous
-account tied to your browser — only that browser can edit or delete what it published. Optional visit counts use GoatCounter (no cookies).
+account tied to your browser — only that browser can edit, hide or delete what it published. A published build can be public, link-only
+(not listed; only people with the link can open it) or private (only you); the database enforces this with row-level security. Optional visit counts use GoatCounter (no cookies).
 
 ## Credits and takedown
 Gordian Quest, its art, names and data belong to **Mixed Realms**. This project is not affiliated with or endorsed by Mixed Realms.

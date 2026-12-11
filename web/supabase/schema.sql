@@ -19,8 +19,29 @@ alter table public.builds add constraint builds_heroes_check check (cardinality(
 alter table public.builds drop constraint if exists builds_data_check;
 alter table public.builds add constraint builds_data_check check (pg_column_size(data) < 150000);
 
--- Word filter used by the guards below (kept in sync with web/js/moderation.js). Whole words, case-insensitive.
+-- Who can see a build: 'public' (listed in Community), 'unlisted' (anyone with the link, not listed),
+-- 'private' (only the browser that published it). The author can switch at any time; votes and comments are kept.
+alter table public.builds add column if not exists visibility text not null default 'public';
+alter table public.builds drop constraint if exists builds_visibility_check;
+alter table public.builds add constraint builds_visibility_check check (visibility in ('public', 'unlisted', 'private'));
 alter table public.builds add column if not exists hidden boolean not null default false;   -- set by reports (see below)
+
+-- true when a vote/comment target may be shown in public lists: curated ids (not uuids), public builds, or my own.
+-- Keeps unlisted/private build ids out of vote_totals, comment_counts, votes and comments (so they cannot be found by listing).
+create or replace function public.build_listed(bid text) returns boolean
+language sql stable security definer set search_path = public as $$
+  select case when bid !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then true
+    else exists (select 1 from public.builds b where b.id = bid::uuid
+                 and ((b.visibility = 'public' and not b.hidden) or b.author_id = auth.uid())) end
+$$;
+-- true when a build can be opened by its link: public or unlisted (and not hidden by reports), or my own.
+create or replace function public.build_open(bid uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.builds b where b.id = bid
+                 and ((b.visibility <> 'private' and not b.hidden) or b.author_id = auth.uid()))
+$$;
+
+-- Word filter used by the guards below (kept in sync with web/js/moderation.js). Whole words, case-insensitive.
 create or replace function public.text_is_clean(t text) returns boolean language sql immutable as $$
   select coalesce(t, '') !~* '\m(fuck\w*|shit\w*|cunt\w*|nigg\w*|fag|fags|faggot\w*|retard\w*|whore\w*|slut\w*|bitch\w*|rape|rapes|raped|rapist\w*|kys|porn\w*|cock|cocks|dick|dicks|pussy|nazi\w*)\M'
 $$;
@@ -34,20 +55,20 @@ create table if not exists public.votes (
 );
 
 create or replace view public.vote_totals as
-  select build_id, sum(value)::int as score, count(*)::int as votes from public.votes group by build_id;
+  select build_id, sum(value)::int as score, count(*)::int as votes from public.votes where public.build_listed(build_id) group by build_id;
 
 alter table public.builds enable row level security;
 alter table public.votes  enable row level security;
 
 drop policy if exists "builds readable" on public.builds;
-create policy "builds readable"  on public.builds for select using (not hidden or author_id = auth.uid());
+create policy "builds readable"  on public.builds for select using ((visibility = 'public' and not hidden) or author_id = auth.uid());
 drop policy if exists "builds insert own" on public.builds;
 create policy "builds insert own" on public.builds for insert to authenticated with check (author_id = auth.uid());
 drop policy if exists "builds delete own" on public.builds;
 create policy "builds delete own" on public.builds for delete to authenticated using (author_id = auth.uid());
 
 drop policy if exists "votes readable" on public.votes;
-create policy "votes readable" on public.votes for select using (true);
+create policy "votes readable" on public.votes for select using (voter = auth.uid() or public.build_listed(build_id));
 drop policy if exists "votes write own" on public.votes;
 create policy "votes write own" on public.votes for all to authenticated using (voter = auth.uid()) with check (voter = auth.uid());
 
@@ -93,7 +114,7 @@ create trigger builds_guard before insert on public.builds for each row execute 
 -- Ownership, id and created_at cannot change; every edit is stamped with updated_at; at most one edit per 5 s.
 alter table public.builds add column if not exists updated_at timestamptz;
 revoke update on public.builds from anon, authenticated;
-grant update (title, author, description, heroes, data, tags) on public.builds to authenticated;
+grant update (title, author, description, heroes, data, tags, visibility) on public.builds to authenticated;
 drop policy if exists "builds update own" on public.builds;
 create policy "builds update own" on public.builds for update to authenticated
   using (author_id = auth.uid()) with check (author_id = auth.uid());
@@ -109,7 +130,9 @@ begin
     raise exception 'please wait a few seconds before saving again' using errcode = 'P0001';
   end if;
   new.id := old.id; new.author_id := old.author_id; new.created_at := old.created_at;
-  new.updated_at := now();
+  -- switching public / link only / private is not an edit of the build ("edited" date stays)
+  new.updated_at := case when (new.title, new.author, new.description, new.heroes, new.data, new.tags)
+    is not distinct from (old.title, old.author, old.description, old.heroes, old.data, old.tags) then old.updated_at else now() end;
   return new;
 end $$;
 drop trigger if exists builds_edit_guard on public.builds;
@@ -145,7 +168,7 @@ create table if not exists public.comments (
 create index if not exists comments_build_idx on public.comments (build_id, created_at);
 alter table public.comments enable row level security;
 drop policy if exists "comments readable" on public.comments;
-create policy "comments readable" on public.comments for select using (not hidden or author_id = auth.uid());
+create policy "comments readable" on public.comments for select using ((not hidden or author_id = auth.uid()) and public.build_listed(build_id::text));
 drop policy if exists "comments insert own" on public.comments;
 create policy "comments insert own" on public.comments for insert to authenticated with check (author_id = auth.uid());
 drop policy if exists "comments delete own or on my build" on public.comments;
@@ -154,7 +177,7 @@ create policy "comments delete own or on my build" on public.comments for delete
 revoke update on public.comments from anon, authenticated;
 
 create or replace view public.comment_counts as
-  select build_id, count(*)::int as comments from public.comments where not hidden group by build_id;
+  select build_id, count(*)::int as comments from public.comments where not hidden and public.build_listed(build_id::text) group by build_id;
 grant select on public.comment_counts to anon, authenticated;
 
 create or replace function public.comments_guard() returns trigger
@@ -163,6 +186,9 @@ declare last timestamptz;
 begin
   if new.author_id is distinct from auth.uid() then
     raise exception 'you can only comment as yourself' using errcode = '42501';
+  end if;
+  if not public.build_open(new.build_id) then
+    raise exception 'this build is private' using errcode = 'P0001';
   end if;
   select max(created_at) into last from public.comments where author_id = new.author_id;
   if last is not null and last > now() - interval '10 seconds' then
@@ -219,6 +245,25 @@ drop trigger if exists reports_apply on public.reports;
 create trigger reports_apply after insert on public.reports for each row execute function public.reports_apply();
 
 -- ---------------------------------------------------------------------------------------------
+-- Opening one build by its link (works for public and unlisted builds, and for all of my own), with its
+-- vote total and comment count, and reading its comments. Unlisted builds are never returned by the lists above.
+-- ---------------------------------------------------------------------------------------------
+create or replace function public.get_build(bid uuid) returns jsonb
+language sql stable security definer set search_path = public as $$
+  select to_jsonb(b) || jsonb_build_object(
+      'score', coalesce((select sum(v.value) from public.votes v where v.build_id = b.id::text), 0),
+      'votes', (select count(*) from public.votes v where v.build_id = b.id::text),
+      'comments', (select count(*) from public.comments c where c.build_id = b.id and not c.hidden))
+  from public.builds b where b.id = bid and public.build_open(bid)
+$$;
+create or replace function public.build_comments(bid uuid) returns setof public.comments
+language sql stable security definer set search_path = public as $$
+  select c.* from public.comments c
+  where c.build_id = bid and public.build_open(bid) and (not c.hidden or c.author_id = auth.uid())
+  order by c.created_at limit 300
+$$;
+
+-- ---------------------------------------------------------------------------------------------
 -- Explicit API permissions (needed when the project was created WITHOUT "Grant API access to new tables
 -- automatically"; harmless otherwise). Row-level security above still decides which rows each user may touch.
 -- ---------------------------------------------------------------------------------------------
@@ -226,7 +271,9 @@ grant usage on schema public to anon, authenticated;
 grant select on public.builds, public.votes, public.comments to anon, authenticated;
 grant select on public.vote_totals, public.comment_counts to anon, authenticated;
 grant insert, delete on public.builds to authenticated;
-grant update (title, author, description, heroes, data, tags) on public.builds to authenticated;
+grant update (title, author, description, heroes, data, tags, visibility) on public.builds to authenticated;
 grant insert, update, delete on public.votes to authenticated;
 grant insert, delete on public.comments to authenticated;
 grant select, insert on public.reports to authenticated;
+grant execute on function public.build_listed(text), public.build_open(uuid), public.get_build(uuid), public.build_comments(uuid) to anon, authenticated;
+notify pgrst, 'reload schema';
