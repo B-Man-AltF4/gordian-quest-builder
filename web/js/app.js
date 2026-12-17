@@ -146,6 +146,7 @@ function renderNav(r) {
       { icon: "📖", label: "Encyclopedia", hint: "Every card, item, talent, rune and keyword", onClick: () => go("#/codex") },
       { icon: "📰", label: "What's new", hint: "Recent updates to the builder", onClick: () => go("#/changes") },
       "-",
+      { icon: "🧩", label: "GordianQoL mod", hint: "Free quality-of-life mod for the game (opens GitHub)", onClick: openMod },
       { icon: "🐞", label: "Report a bug…", hint: "Opens a pre-filled GitHub issue", onClick: reportBug },
     ], { cls: "btn icon-btn", title: "Party: new, saved parties, import / export" }));
 }
@@ -451,6 +452,9 @@ function keywordHover() {
 
 // ---------------- bug reports (GitHub) and footer links ----------------
 const repoUrl = () => (CONFIG.githubRepo ? `https://github.com/${CONFIG.githubRepo}` : null);
+// GordianQoL: the companion quality-of-life mod for the game (same author)
+const MOD_URL = "https://github.com/B-Man-AltF4/GordianQoL";
+const openMod = () => window.open(MOD_URL, "_blank", "noopener");
 export function reportBug() {
   const heroes = [...S.party.heroes, ...(S.party.bench || [])].filter(Boolean).map(x => `${D.heroes[x.id]?.name} Lv${x.level}`).join(", ") || "none";
   const body = [
@@ -478,6 +482,7 @@ function setupFooter() {
     h("a", { href: "#/changes", class: "whats-new" }, "📰 What's new"),
     h("button", { class: "dc-link", onClick: reportBug }, "🐞 Report a bug"),
     h("a", { href: "#/codex" }, "Encyclopedia"),
+    h("a", { href: MOD_URL, target: "_blank", rel: "noopener", title: "Free quality-of-life mod for Gordian Quest" }, "🧩 GordianQoL mod"),
     CONFIG.goatcounter ? h("span", { class: "muted" }, "Anonymous visit counts (no cookies)") : null));
   hasUnseenChanges().then(unseen => { if (unseen && !location.hash.startsWith("#/changes")) f.querySelector(".whats-new")?.append(h("span", { class: "new-dot", title: "New updates" })); });
 }
